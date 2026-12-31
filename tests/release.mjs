@@ -136,11 +136,30 @@ assert.equal(seen.size, 97);
 assert.equal(titles.size, 99);
 assert.equal(mapped.size, 97);
 assert.equal(read("robots.txt").includes("Disallow: /"), !pub);
-const ht = read(".htaccess");
-assert(
-  ht.includes("xml|json|") && ht.includes("application/octet-stream .pf_meta"),
-);
-if (pub) assert.equal((ht.match(/RewriteRule \^markdown/g) || []).length, 89);
+if (files.includes("_headers") || (pub && process.env.CF_PAGES === "1")) {
+  assert(pub && !files.includes(".htaccess"));
+  const headers = read("_headers");
+  assert(headers.includes("/pagefind/*\n  Cache-Control: no-cache"));
+  assert(headers.includes("/search/\n  X-Robots-Tag: noindex, nofollow"));
+  assert(headers.includes("/pagefind/wasm.unknown.pagefind\n  Content-Type: application/wasm"));
+  assert(files.includes("pagefind/wasm.unknown.pagefind"));
+  const redirects = read("_redirects").trim().split("\n");
+  assert.equal(new Set(redirects).size, 89);
+  for (const rule of redirects) {
+    const [from, to, code] = rule.split(" ");
+    assert.equal(code, "301");
+    assert(seen.has(to), to);
+    const slug = to === "/" ? "home" : to.slice(1, -1);
+    assert.equal(from, `/markdown/${slug}.md`);
+    assert(fs.existsSync(`src/content/${slug}.md`));
+  }
+} else {
+  const ht = read(".htaccess");
+  assert(
+    ht.includes("xml|json|") && ht.includes("application/octet-stream .pf_meta"),
+  );
+  if (pub) assert.equal((ht.match(/RewriteRule \^markdown/g) || []).length, 89);
+}
 for (const n of files.filter((x) => x.endsWith(".pf_fragment"))) {
   const content = gunzipSync(fs.readFileSync("dist/" + n)).toString();
   const row = JSON.parse(content.slice(content.indexOf("{")));

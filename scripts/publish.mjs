@@ -94,17 +94,42 @@ if (live) {
       "src/content/" + (p === "/" ? "home" : p.slice(1, -1)) + ".md",
     ),
   );
-  const rules = aliases.map(
-    (p) =>
-      "RewriteRule ^markdown/" +
-      (p === "/" ? "home" : p.slice(1, -1)) +
-      "\\.md$ " +
-      domain +
-      p +
-      " [R=301,L]",
-  );
-  write(
-    "dist/.htaccess",
-    ht.replace("RewriteEngine On", "RewriteEngine On\n" + rules.join("\n")),
-  );
+  if (process.env.CF_PAGES === "1") {
+    // Pages only reads these two files from the output root.
+    const redirects = aliases.map((p) => {
+      const slug = p === "/" ? "home" : p.slice(1, -1);
+      return `/markdown/${slug}.md ${p} 301`;
+    });
+    write("dist/_redirects", redirects.join("\n") + "\n");
+    write("dist/_headers", `/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+/pagefind/*
+  Cache-Control: no-cache
+/pagefind/wasm.unknown.pagefind
+  Content-Type: application/wasm
+/data/*
+  Cache-Control: no-cache
+/search/
+  X-Robots-Tag: noindex, nofollow
+/404
+  X-Robots-Tag: noindex
+`);
+    fs.unlinkSync("dist/.htaccess");
+  } else {
+    const rules = aliases.map(
+      (p) =>
+        "RewriteRule ^markdown/" +
+        (p === "/" ? "home" : p.slice(1, -1)) +
+        "\\.md$ " +
+        domain +
+        p +
+        " [R=301,L]",
+    );
+    write(
+      "dist/.htaccess",
+      ht.replace("RewriteEngine On", "RewriteEngine On\n" + rules.join("\n")),
+    );
+  }
 }
