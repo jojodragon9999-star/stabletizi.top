@@ -1,0 +1,199 @@
+{
+  "source": "V2.2",
+  "monthly": 133,
+  "brands": 33,
+  "frontier": [
+    {
+      "gb": 50,
+      "brands": 33,
+      "offers": 133,
+      "min": 14.9,
+      "ids": [
+        "weitu-v22-308"
+      ]
+    },
+    {
+      "gb": 100,
+      "brands": 32,
+      "offers": 130,
+      "min": 14.9,
+      "ids": [
+        "weitu-v22-308"
+      ]
+    },
+    {
+      "gb": 120,
+      "brands": 32,
+      "offers": 122,
+      "min": 19,
+      "ids": [
+        "huanqiu-v22-819"
+      ]
+    },
+    {
+      "gb": 121,
+      "brands": 32,
+      "offers": 117,
+      "min": 19.9,
+      "ids": [
+        "weitu-v22-309"
+      ]
+    },
+    {
+      "gb": 150,
+      "brands": 32,
+      "offers": 111,
+      "min": 19.9,
+      "ids": [
+        "weitu-v22-309"
+      ]
+    },
+    {
+      "gb": 151,
+      "brands": 32,
+      "offers": 96,
+      "min": 25,
+      "ids": [
+        "yuzhou-v22-937"
+      ]
+    },
+    {
+      "gb": 200,
+      "brands": 32,
+      "offers": 95,
+      "min": 27,
+      "ids": [
+        "breeze-1"
+      ]
+    },
+    {
+      "gb": 201,
+      "brands": 31,
+      "offers": 91,
+      "min": 34,
+      "ids": [
+        "guangsu-v22-382",
+        "guangnian-v22-1122"
+      ]
+    },
+    {
+      "gb": 250,
+      "brands": 30,
+      "offers": 86,
+      "min": 35,
+      "ids": [
+        "yifan-v22-523",
+        "kuaili-v22-702"
+      ]
+    },
+    {
+      "gb": 300,
+      "brands": 30,
+      "offers": 83,
+      "min": 35,
+      "ids": [
+        "yifan-v22-523",
+        "kuaili-v22-702"
+      ]
+    },
+    {
+      "gb": 301,
+      "brands": 29,
+      "offers": 71,
+      "min": 35,
+      "ids": [
+        "yifan-v22-523"
+      ]
+    },
+    {
+      "gb": 400,
+      "brands": 29,
+      "offers": 65,
+      "min": 52,
+      "ids": [
+        "huanqiu-v22-821"
+      ]
+    },
+    {
+      "gb": 500,
+      "brands": 28,
+      "offers": 60,
+      "min": 55,
+      "ids": [
+        "yifan-v22-524"
+      ]
+    },
+    {
+      "gb": 501,
+      "brands": 27,
+      "offers": 43,
+      "min": 55,
+      "ids": [
+        "yifan-v22-524"
+      ]
+    },
+    {
+      "gb": 600,
+      "brands": 25,
+      "offers": 40,
+      "min": 55,
+      "ids": [
+        "yifan-v22-524"
+      ]
+    },
+    {
+      "gb": 700,
+      "brands": 23,
+      "offers": 33,
+      "min": 90,
+      "ids": [
+        "kuajie-v22-242"
+      ]
+    },
+    {
+      "gb": 800,
+      "brands": 23,
+      "offers": 26,
+      "min": 90,
+      "ids": [
+        "kuajie-v22-242"
+      ]
+    },
+    {
+      "gb": 1000,
+      "brands": 21,
+      "offers": 21,
+      "min": 119.9,
+      "ids": [
+        "weitu-v22-312"
+      ]
+    },
+    {
+      "gb": 1200,
+      "brands": 13,
+      "offers": 13,
+      "min": 127,
+      "ids": [
+        "breeze-3"
+      ]
+    },
+    {
+      "gb": 1500,
+      "brands": 11,
+      "offers": 11,
+      "min": 130,
+      "ids": [
+        "kuajie-v22-243"
+      ]
+    },
+    {
+      "gb": 2000,
+      "brands": 1,
+      "offers": 1,
+      "min": 200,
+      "ids": [
+        "wave-v22-1157"
+      ]
+    }
+  ]
+}

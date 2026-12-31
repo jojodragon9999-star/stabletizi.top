@@ -1,0 +1,54 @@
+---
+import study from "../../public/data/breakpoints.json";
+import { plans, brandName } from "../lib/data";
+---
+
+<section class="box">
+  <h2>月用量变化，预算怎么调？</h2>
+  <p>
+    V2.2 资料中 {study.brands} 家品牌的 {study.monthly}{" "}
+    档月付记录。按配额筛选，未计优惠和附加费用。限时档也在样本内，实际可购性待核对。
+  </p>
+  <div class="scroll" role="region" aria-label="月付样本预算门槛" tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          <th>至少 GB/月</th>
+          <th>满足的品牌</th>
+          <th>档数</th>
+          <th>最低标价（元）</th>
+          <th>达到该标价的档位</th>
+        </tr>
+      </thead>
+      <tbody>
+        {study.frontier.map((r) => (
+          <tr>
+            <td>{r.gb}</td>
+            <td>{r.brands}</td>
+            <td>{r.offers}</td>
+            <td>
+              <i class="bar" style={"width:" + r.min * 0.62 + "px"}></i>
+              {r.min.toFixed(2)}
+            </td>
+            <td>
+              {r.ids.map((id) => {
+                const p = plans.find((p) => p.id === id)!;
+                return (
+                  <div>
+                    <a href={"/brands/" + p.brand + "/"}>
+                      {brandName(p.brand)} · {p.name}
+                    </a>
+                  </div>
+                );
+              })}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="note">
+    <a href="/data/breakpoints.json">下载计算结果（JSON）</a> ·
+    名额、试用资格、首购规则及重置政策均须单独核对。
+  </p>
+</section>

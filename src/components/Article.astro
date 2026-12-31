@@ -1,0 +1,21 @@
+---
+import { article, textFor } from "../lib/content";
+
+import dates from "../data/page-dates.json";
+const { slug } = Astro.props;
+const page = dates[(slug==="home" ? "/" : "/"+slug+"/") as keyof typeof dates];
+---
+
+{textFor(slug) && (
+  <article class="article" id="analysis">
+    <div class="meta">
+      更新于 <time>{import.meta.env.DEV ? page?.modified : "__STZ_UPDATED__"}</time> · 约 {Math.ceil(textFor(slug).length / 450)} 分钟 ·{" "}
+      <a href="/methodology/">方法与来源</a>
+    </div>
+    <div class="prose" id="text" set:html={article(slug)} />
+    <p class="note">
+      编辑记录 · 首次整理于 <time>{import.meta.env.DEV ? page?.first : "__STZ_FIRST__"}</time>。价格依据 V1.0 第 8、9 节和 V2.2
+      品牌清单，研究分组以各页标注为准。<a href="/correction/">提交纠错</a>
+    </p>
+  </article>
+)}

@@ -1,0 +1,75 @@
+---
+import { listed } from "../lib/registration.mjs";
+import coupons from "../data/coupons.json";
+import notice from "../data/commercial-disclosures.json";
+import { brands } from "../lib/data";
+import Icon from "./Icon.astro";
+const { id, compact = false } = Astro.props;
+const brand = brands.find((b) => b.id === id)!;
+const items = coupons.filter((c) => c.brand === id);
+const enabled = process.env.PROMOTION !== "off" && listed(id,brand.affiliateUrl);
+const verified = brand.affiliateStatus === "verified" && !!brand.lastVerifiedAt;
+---
+
+<section
+  class:list={["registration", { compact }]}
+  data-entry={id}
+  data-pagefind-ignore
+  aria-label={brand.name + " 注册与优惠"}
+>
+  {items.length ? (
+    items.map((c) => (
+      <div class="coupon">
+        <div>
+          <span>优惠码</span>
+          <code>{c.code}</code>
+          <button
+            class="copyCode"
+            id={!compact && id === "kexinyun" ? "copy" : undefined}
+            type="button"
+            aria-label={"复制 " + brand.name + " 优惠码 " + c.code}
+          >
+            <Icon name="copy" size={14} />
+            <span aria-live="polite">复制</span>
+          </button>
+        </div>
+        <small>{c.scope} · 有效性待核对</small>
+      </div>
+    ))
+  ) : (
+    <div class="noCoupon">暂未提供优惠码</div>
+  )}
+  <div class="entryLine">
+    {enabled ? (
+      <a
+        class="visit"
+        aria-label={"前往注册 · " + brand.name + "（新标签页）"}
+        href={brand.affiliateUrl}
+        target="_blank"
+        rel="nofollow sponsored noopener"
+      >
+        前往注册 <Icon name="arrow-up-right" size={15} />
+      </a>
+    ) : (
+      <span class="noCoupon">{notice.disabled}</span>
+    )}
+    {enabled && <small>
+      {notice.notice} <a href="/disclosure/">详情</a>
+      {!verified && <span class="unverified">目标网站归属待核验</span>}
+    </small>}
+  </div>
+</section>
+<script>
+  for (const btn of document.querySelectorAll<HTMLButtonElement>(".copyCode")) {
+    btn.onclick = async () => {
+      const value = btn.parentElement!.querySelector("code")!.textContent!;
+      const label = btn.querySelector("span")!;
+      try {
+        await navigator.clipboard.writeText(value);
+        label.textContent = "已复制";
+      } catch {
+        label.textContent = "请手动复制";
+      }
+    };
+  }
+</script>

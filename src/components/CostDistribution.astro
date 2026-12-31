@@ -1,0 +1,84 @@
+---
+import first from "../data/initial-plans.json";
+import { plans, unit, period, site } from "../lib/data";
+---
+
+<section class="block box">
+  <h2>不同周期的配额与单位成本</h2>
+  <p class="note">
+    同组内按各项指标升序，分别比较最低、中位和最高值。数据来自 B08、B09，
+    {site.date} 录入。剔除两条约数，每个档位权重相同。
+  </p>
+  {(["y", "m", "o"] as const).map((k) => {
+    const list = plans.filter(
+      (p) => p.period === k && !p.pending && first.some((r) => r.id === p.id),
+    );
+    const metric = (arr: number[], digits: number) => {
+      const a = arr.sort((a, b) => a - b),
+        b = a.length;
+      return [
+        a[0],
+        (a[Math.floor(b / 2)] + a[Math.floor((b - 1) / 2)]) / 2,
+        a[b - 1],
+      ].map((v) => v.toFixed(digits));
+    };
+    const rows = [
+      { title: "单位配额成本（元/GB）", values: metric(list.map(unit), 4) },
+      {
+        title: (k === "o" ? "整包" : "每月") + "配额（GB）",
+        values: metric(
+          list.map((p) => p.gb),
+          0,
+        ),
+      },
+    ];
+    return (
+      <div class="action">
+        <h3>
+          {period[k]} · {list.length} 个样本
+        </h3>
+        <div
+          class="scroll"
+          tabindex="0"
+          role="region"
+          aria-label={period[k] + "成本分布"}
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>指标</th>
+                <th>最低</th>
+                <th>中位</th>
+                <th>最高</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr>
+                  <td>{r.title}</td>
+                  {r.values.map((v) => (
+                    <td>
+                      <i
+                        class="bar"
+                        style={
+                          "width:" +
+                          Math.round((88 * Number(v)) / Number(r.values[2])) +
+                          "px"
+                        }
+                      ></i>
+                      {v}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    );
+  })}
+  <p class="note">
+    每行条形以本行最大值为基准。配额中位数和单位成本中位数不一定属于同一款产品。年付配额按月展示，单价按全年
+    12 份计算。
+  </p>
+</section>

@@ -1,0 +1,131 @@
+---
+import Icon from "./Icon.astro";
+import { featured, site, plans } from "../lib/data";
+const colors = [
+  "110,190,255",
+  "180,143,255",
+  "97,232,207",
+  "255,164,105",
+  "255,203,115",
+];
+// Start at the center and follow its right-hand neighbor around the ring.
+// Keep each original asset index paired with its own brand.
+const ring = [0, 1, 4, 3, 2].map((i) => ({ brand: featured[i], asset: i }));
+---
+
+<section class="hero" aria-label="星阶探索计划" data-pagefind-ignore>
+  <div class="night"></div>
+  <div class="kicker">
+    <i></i>STELLAR STEPS <span>星阶探索计划</span>
+    <i></i>
+  </div>
+  <h1>
+    选一把稳定的梯子
+    <br />
+    先看<em>晚高峰</em>
+  </h1>
+  <div
+    class="carousel"
+    role="region"
+    aria-roledescription="旋转木马"
+    aria-label="本站重点品牌"
+  >
+    <div class="track">
+      {ring.map(({ brand: b, asset: i }, step) => {
+        const p = plans.find(
+          (p) => p.brand === b.id && (i === 1 ? p.period === "m" : true),
+        )!;
+        return (
+          <div
+            class="slot"
+            data-pos={step <= 2 ? step : step - ring.length}
+            style={"--tone:" + colors[i]}
+          >
+            <div class="glass">
+              <div class="shimmer"></div>
+              {i === 0 && (
+                <span class="tag">
+                  <Icon name="star" size={14} />
+                  首推
+                </span>
+              )}
+              <div class="figure">
+                <div class="halo"></div>
+                <picture>
+                  <source
+                    media="(max-width:760px)"
+                    type="image/avif"
+                    srcset={`/img/${i}-${i === 0 ? 480 : 320}.avif`}
+                  />
+                  <source
+                    type="image/avif"
+                    srcset={`/img/${i}-320.avif 320w, /img/${i}-640.avif 640w`}
+                    sizes="260px"
+                  />
+                  <img
+                    width="640"
+                    height="640"
+                    draggable="false"
+                    fetchpriority={i === 0 ? "high" : "low"}
+                    src={`/img/${i}-640.webp`}
+                    alt={site.characters[i]}
+                  />
+                </picture>
+              </div>
+              <h2>{b.name}</h2>
+              <div class="quote">
+                <strong>
+                  {p.pending ? "约 " : ""}¥{p.price}
+                </strong>
+                /{p.period === "y" ? "年" : "月"}
+                <b></b>每月{p.pending ? "约" : ""}
+                {p.gb}GB
+              </div>
+              <a
+                class="go"
+                href={"/brands/" + b.id + "/"}
+                aria-label={b.name + " 查看套餐"}
+              >
+                查看套餐 <Icon name="arrow-right" size={17} />
+              </a>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+    <div class="controls">
+      <button aria-label="上一个品牌" id="prev">
+        <Icon name="chevron-left" size={20} />
+      </button>
+      <div class="dots">
+        {ring.map(({ brand: b }, i) => (
+          <button aria-label={"切换至" + b.name} aria-pressed={i === 0}>
+            <i />
+          </button>
+        ))}
+      </div>
+      <button aria-label="下一个品牌" id="next">
+        <Icon name="chevron-right" size={20} />
+      </button>
+    </div>
+  </div>
+  <form class="quick" autocomplete="off" action="/tools/plan-finder/">
+    <Icon name="sparkles" size={23} />
+    <input
+      aria-label="输入预算或每月流量"
+      name="q"
+      placeholder="输入预算或每月流量"
+      maxlength="90"
+    />
+    <button>
+      匹配套餐 <Icon name="arrow-right" size={18} />
+    </button>
+  </form>
+  <div class="examples">
+    试试{" "}
+    {["每月25元", "150GB", "年付", "不限时"].map((q) => (
+      <a href={"/tools/plan-finder/#" + q}>{q}</a>
+    ))}
+  </div>
+</section>
+<script src="../lib/carousel.ts"></script>

@@ -1,0 +1,1704 @@
+{
+  "home": {
+    "next": [
+      {
+        "to": "research/cost/utilization",
+        "reason": "后续任务 · 共同主题 月付、设备、续费",
+        "score": 22
+      },
+      {
+        "to": "brands/kexinyun",
+        "reason": "共同主题 月付、设备、系统版本",
+        "score": 8
+      },
+      {
+        "to": "brands/kexinyun/clients",
+        "reason": "共同主题 设备、客户端、传输",
+        "score": 8
+      }
+    ]
+  },
+  "stable-airports": {
+    "next": [
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 设备、重置、续费",
+        "score": 22
+      },
+      {
+        "to": "research/stability",
+        "reason": "后续任务 · 共同主题 设备、客户端、流量",
+        "score": 20
+      },
+      {
+        "to": "brands",
+        "reason": "共同主题 流量、预算、支出",
+        "score": 8
+      }
+    ]
+  },
+  "research/peak-hours": {
+    "next": [
+      {
+        "to": "methodology",
+        "reason": "后续任务 · 共同主题 设备、客户端、晚高峰",
+        "score": 22
+      },
+      {
+        "to": "research/history",
+        "reason": "后续任务 · 共同主题 设备、续费、流量",
+        "score": 20
+      },
+      {
+        "to": "research",
+        "reason": "上级专题 · 共同主题 会议、样本、记录",
+        "score": 12
+      }
+    ]
+  },
+  "research/stability": {
+    "next": [
+      {
+        "to": "methodology",
+        "reason": "后续任务 · 共同主题 设备、客户端、晚高峰",
+        "score": 22
+      },
+      {
+        "to": "research/history",
+        "reason": "后续任务 · 共同主题 设备、流量、丢包",
+        "score": 20
+      },
+      {
+        "to": "research",
+        "reason": "上级专题 · 共同主题 会议、配额、样本",
+        "score": 14
+      }
+    ]
+  },
+  "guides/choose-plan": {
+    "next": [
+      {
+        "to": "research/cost/utilization",
+        "reason": "后续任务 · 共同主题 月付、设备、续费",
+        "score": 20
+      },
+      {
+        "to": "guides",
+        "reason": "上级专题 · 共同主题 重置、续费、流量",
+        "score": 14
+      },
+      {
+        "to": "brands",
+        "reason": "共同主题 流量、预算、支出",
+        "score": 8
+      }
+    ]
+  },
+  "brands": {
+    "next": [
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 流量、优惠码",
+        "score": 16
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      },
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务",
+        "score": 13
+      }
+    ]
+  },
+  "compare": {
+    "next": [
+      {
+        "to": "research/cost",
+        "reason": "后续任务 · 共同主题 年付、预算、实付",
+        "score": 21
+      },
+      {
+        "to": "tools/unit-cost",
+        "reason": "后续任务 · 共同主题 实付、配额",
+        "score": 18
+      },
+      {
+        "to": "guides/choose-plan",
+        "reason": "返回支柱 · 共同主题 年付、预算、实付",
+        "score": 13
+      }
+    ]
+  },
+  "research": {
+    "next": [
+      {
+        "to": "methodology",
+        "reason": "后续任务 · 共同主题 月付、配额、样本",
+        "score": 22
+      },
+      {
+        "to": "brands/kexinyun",
+        "reason": "共同主题 月付、会议、配额",
+        "score": 8
+      },
+      {
+        "to": "guides/choose-plan",
+        "reason": "共同主题 月付、会议、配额",
+        "score": 8
+      }
+    ]
+  },
+  "guides": {
+    "next": [
+      {
+        "to": "research/cost/utilization",
+        "reason": "后续任务 · 共同主题 续费、配额、下载",
+        "score": 20
+      },
+      {
+        "to": "brands/kexinyun",
+        "reason": "共同主题 重置、续费、流量",
+        "score": 8
+      },
+      {
+        "to": "brands/kexinyun/pricing",
+        "reason": "共同主题 流量、配额、账期",
+        "score": 8
+      }
+    ]
+  },
+  "lines": {
+    "next": [
+      {
+        "to": "research/peak-hours",
+        "reason": "后续任务 · 共同主题 延迟、线路、传输",
+        "score": 20
+      },
+      {
+        "to": "research/loss",
+        "reason": "后续任务 · 共同主题 传输、上传、记录",
+        "score": 19
+      },
+      {
+        "to": "research/latency",
+        "reason": "后续任务 · 共同主题 延迟、记录",
+        "score": 18
+      }
+    ]
+  },
+  "clients": {
+    "next": [
+      {
+        "to": "research/peak-hours",
+        "reason": "后续任务 · 共同主题 设备、客户端、下载",
+        "score": 20
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 设备、记录",
+        "score": 17
+      },
+      {
+        "to": "stable-airports",
+        "reason": "返回支柱 · 共同主题 设备、客户端、下载",
+        "score": 13
+      }
+    ]
+  },
+  "tools": {
+    "next": [
+      {
+        "to": "guides/choose-plan",
+        "reason": "后续任务 · 返回支柱 · 共同主题 设备、流量、单位成本",
+        "score": 27
+      },
+      {
+        "to": "research/stability",
+        "reason": "后续任务 · 共同主题 设备、流量",
+        "score": 16
+      },
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务",
+        "score": 13
+      }
+    ]
+  },
+  "knowledge": {
+    "next": [
+      {
+        "to": "lines",
+        "reason": "后续任务 · 共同主题 延迟、传输、记录",
+        "score": 20
+      },
+      {
+        "to": "clients/compatibility",
+        "reason": "后续任务 · 共同主题 下载、记录",
+        "score": 17
+      },
+      {
+        "to": "brands/kexinyun",
+        "reason": "共同主题 流量、延迟、传输",
+        "score": 8
+      }
+    ]
+  },
+  "questions": {
+    "next": [
+      {
+        "to": "brands/kexinyun",
+        "reason": "共同主题 设备、系统版本、流量",
+        "score": 8
+      },
+      {
+        "to": "brands/kexinyun/traffic",
+        "reason": "共同主题 设备、流量、账期",
+        "score": 8
+      },
+      {
+        "to": "clients/android",
+        "reason": "共同主题 设备、系统版本、流量",
+        "score": 8
+      }
+    ]
+  },
+  "scenarios": {
+    "next": [
+      {
+        "to": "research/peak-hours",
+        "reason": "后续任务 · 返回支柱 · 共同主题 设备、会议、素材",
+        "score": 26
+      },
+      {
+        "to": "research/stability",
+        "reason": "后续任务 · 共同主题 设备、会议、恢复",
+        "score": 18
+      },
+      {
+        "to": "tools/traffic-calculator",
+        "reason": "后续任务",
+        "score": 14
+      }
+    ]
+  },
+  "resources": {
+    "next": [
+      {
+        "to": "clients/compatibility",
+        "reason": "后续任务 · 共同主题 设备、客户端",
+        "score": 18
+      },
+      {
+        "to": "knowledge",
+        "reason": "后续任务 · 共同主题 延迟、抖动",
+        "score": 17
+      },
+      {
+        "to": "methodology",
+        "reason": "后续任务 · 共同主题 设备、客户端",
+        "score": 16
+      }
+    ]
+  },
+  "about": {
+    "next": []
+  },
+  "methodology": {
+    "next": [
+      {
+        "to": "research/history",
+        "reason": "后续任务 · 共同主题 设备、配额、样本",
+        "score": 22
+      },
+      {
+        "to": "brands/kexinyun",
+        "reason": "共同主题 月付、设备、客户端",
+        "score": 8
+      },
+      {
+        "to": "brands/kexinyun/pricing",
+        "reason": "共同主题 配额、计费、记录",
+        "score": 8
+      }
+    ]
+  },
+  "editorial-policy": {
+    "next": []
+  },
+  "disclosure": {
+    "next": []
+  },
+  "privacy": {
+    "next": []
+  },
+  "disclaimer": {
+    "next": []
+  },
+  "correction": {
+    "next": []
+  },
+  "contact": {
+    "next": []
+  },
+  "changelog": {
+    "next": []
+  },
+  "guides/reliable-airports": {
+    "next": [
+      {
+        "to": "guides/choose-plan",
+        "reason": "后续任务 · 返回支柱 · 共同主题 设备、重置、续费",
+        "score": 26
+      },
+      {
+        "to": "research/cost/utilization",
+        "reason": "后续任务 · 共同主题 设备、续费、传输",
+        "score": 20
+      },
+      {
+        "to": "guides",
+        "reason": "上级专题 · 共同主题 重置、续费、流量",
+        "score": 14
+      }
+    ]
+  },
+  "guides/long-term": {
+    "next": [
+      {
+        "to": "guides/choose-plan",
+        "reason": "后续任务 · 返回支柱 · 共同主题 月付、设备、客户端",
+        "score": 26
+      },
+      {
+        "to": "research/cost/utilization",
+        "reason": "后续任务 · 共同主题 月付、设备、续费",
+        "score": 20
+      },
+      {
+        "to": "guides",
+        "reason": "上级专题 · 共同主题 重置、续费、流量",
+        "score": 14
+      }
+    ]
+  },
+  "guides/data-usage": {
+    "next": [
+      {
+        "to": "research/cost/utilization/multiplier",
+        "reason": "后续任务 · 共同主题 倍率、设备、流量",
+        "score": 22
+      },
+      {
+        "to": "research/budget-breakpoints",
+        "reason": "后续任务 · 共同主题 设备、流量、预算",
+        "score": 20
+      },
+      {
+        "to": "guides",
+        "reason": "上级专题 · 共同主题 重置、流量、下载",
+        "score": 14
+      }
+    ]
+  },
+  "compare/pricing": {
+    "next": [
+      {
+        "to": "research/cost",
+        "reason": "后续任务 · 共同主题 月付、年付、实付",
+        "score": 21
+      },
+      {
+        "to": "compare",
+        "reason": "上级专题 · 共同主题 年付、实付、配额",
+        "score": 14
+      },
+      {
+        "to": "guides/choose-plan",
+        "reason": "返回支柱 · 共同主题 月付、年付、实付",
+        "score": 13
+      }
+    ]
+  },
+  "compare/monthly-vs-yearly": {
+    "next": [
+      {
+        "to": "research/cost",
+        "reason": "后续任务 · 共同主题 月付、年付、支出",
+        "score": 21
+      },
+      {
+        "to": "tools/unit-cost",
+        "reason": "后续任务 · 共同主题 实付、配额",
+        "score": 18
+      },
+      {
+        "to": "compare",
+        "reason": "上级专题 · 共同主题 年付、实付、配额",
+        "score": 14
+      }
+    ]
+  },
+  "lines/iepl": {
+    "next": [
+      {
+        "to": "research/peak-hours",
+        "reason": "后续任务 · 共同主题 线路、传输",
+        "score": 16
+      },
+      {
+        "to": "research/latency",
+        "reason": "后续任务",
+        "score": 14
+      },
+      {
+        "to": "research/loss",
+        "reason": "后续任务",
+        "score": 13
+      }
+    ]
+  },
+  "lines/iplc": {
+    "next": [
+      {
+        "to": "research/peak-hours",
+        "reason": "后续任务 · 共同主题 线路、恢复",
+        "score": 16
+      },
+      {
+        "to": "research/latency",
+        "reason": "后续任务",
+        "score": 14
+      },
+      {
+        "to": "research/loss",
+        "reason": "后续任务",
+        "score": 13
+      }
+    ]
+  },
+  "lines/transit": {
+    "next": [
+      {
+        "to": "research/latency",
+        "reason": "后续任务",
+        "score": 14
+      },
+      {
+        "to": "research/loss",
+        "reason": "后续任务",
+        "score": 13
+      },
+      {
+        "to": "research/peak-hours",
+        "reason": "后续任务",
+        "score": 12
+      }
+    ]
+  },
+  "research/latency": {
+    "next": [
+      {
+        "to": "scenarios/meeting",
+        "reason": "后续任务 · 共同主题 设备、延迟、会议",
+        "score": 21
+      },
+      {
+        "to": "research/loss",
+        "reason": "后续任务 · 共同主题 设备、会议、恢复",
+        "score": 20
+      },
+      {
+        "to": "tools/metrics",
+        "reason": "后续任务 · 共同主题 延迟、抖动",
+        "score": 18
+      }
+    ]
+  },
+  "research/loss": {
+    "next": [
+      {
+        "to": "research/stability",
+        "reason": "后续任务 · 返回支柱 · 共同主题 设备、晚高峰、丢包",
+        "score": 25
+      },
+      {
+        "to": "research/latency",
+        "reason": "后续任务 · 共同主题 设备、会议、恢复",
+        "score": 21
+      },
+      {
+        "to": "tools/metrics",
+        "reason": "后续任务",
+        "score": 14
+      }
+    ]
+  },
+  "research/history": {
+    "next": [
+      {
+        "to": "research/stability",
+        "reason": "后续任务 · 返回支柱 · 共同主题 设备、流量、丢包",
+        "score": 27
+      },
+      {
+        "to": "research",
+        "reason": "上级专题 · 共同主题 配额、样本、记录",
+        "score": 14
+      },
+      {
+        "to": "tools/metrics",
+        "reason": "后续任务",
+        "score": 12
+      }
+    ]
+  },
+  "research/cost": {
+    "next": [
+      {
+        "to": "compare/monthly-vs-yearly",
+        "reason": "后续任务 · 共同主题 月付、年付、支出",
+        "score": 20
+      },
+      {
+        "to": "tools/unit-cost",
+        "reason": "后续任务 · 共同主题 流量、实付、配额",
+        "score": 19
+      },
+      {
+        "to": "research",
+        "reason": "上级专题 · 共同主题 月付、配额、样本",
+        "score": 14
+      }
+    ]
+  },
+  "scenarios/ai": {
+    "next": [
+      {
+        "to": "research/peak-hours",
+        "reason": "后续任务 · 返回支柱 · 共同主题 设备、客户端、流量",
+        "score": 26
+      },
+      {
+        "to": "research/stability",
+        "reason": "后续任务 · 共同主题 设备、客户端、流量",
+        "score": 20
+      },
+      {
+        "to": "scenarios",
+        "reason": "上级专题 · 共同主题 设备、素材",
+        "score": 10
+      }
+    ]
+  },
+  "scenarios/meeting": {
+    "next": [
+      {
+        "to": "research/stability",
+        "reason": "后续任务 · 共同主题 设备、延迟、会议",
+        "score": 20
+      },
+      {
+        "to": "tools/traffic-calculator",
+        "reason": "后续任务",
+        "score": 14
+      },
+      {
+        "to": "scenarios",
+        "reason": "上级专题 · 共同主题 设备、会议、恢复",
+        "score": 12
+      }
+    ]
+  },
+  "clients/compatibility": {
+    "next": [
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 设备、记录",
+        "score": 17
+      },
+      {
+        "to": "clients",
+        "reason": "上级专题 · 共同主题 设备、客户端、兼容性",
+        "score": 14
+      },
+      {
+        "to": "brands/kexinyun",
+        "reason": "共同主题 设备、客户端、晚高峰",
+        "score": 8
+      }
+    ]
+  },
+  "brands/kexinyun/pricing": {
+    "next": [
+      {
+        "to": "brands/kexinyun",
+        "reason": "返回支柱 · 上级专题 · 同一品牌 · 共同主题 流量、传输、支出",
+        "score": 23
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 流量、传输、整包",
+        "score": 20
+      },
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 实付、配额、价格",
+        "score": 19
+      }
+    ]
+  },
+  "brands/kexinyun/annual-plan": {
+    "next": [
+      {
+        "to": "brands/kexinyun",
+        "reason": "返回支柱 · 上级专题 · 同一品牌 · 共同主题 设备、重置、流量",
+        "score": 23
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 设备、重置、流量",
+        "score": 18
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      }
+    ]
+  },
+  "brands/kexinyun/traffic": {
+    "next": [
+      {
+        "to": "brands/kexinyun",
+        "reason": "返回支柱 · 上级专题 · 同一品牌 · 共同主题 倍率、设备、重置",
+        "score": 23
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 设备、重置、流量",
+        "score": 20
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      }
+    ]
+  },
+  "brands/kexinyun/clients": {
+    "next": [
+      {
+        "to": "brands/kexinyun",
+        "reason": "返回支柱 · 上级专题 · 同一品牌 · 共同主题 设备、客户端、传输",
+        "score": 23
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 设备、传输、记录",
+        "score": 18
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      }
+    ]
+  },
+  "brands/kexinyun/coupon": {
+    "next": [
+      {
+        "to": "brands/kexinyun",
+        "reason": "返回支柱 · 上级专题 · 同一品牌 · 共同主题 续费、年付、优惠码",
+        "score": 23
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 续费、年付、优惠码",
+        "score": 20
+      },
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 年付、实付、价格",
+        "score": 19
+      }
+    ]
+  },
+  "research/budget-breakpoints": {
+    "next": [
+      {
+        "to": "research/cost/utilization",
+        "reason": "后续任务 · 共同主题 月付、设备、续费",
+        "score": 22
+      },
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 月付、年付、配额",
+        "score": 20
+      },
+      {
+        "to": "research",
+        "reason": "上级专题 · 共同主题 月付、配额、样本",
+        "score": 14
+      }
+    ]
+  },
+  "research/cost/utilization": {
+    "next": [
+      {
+        "to": "research/cost",
+        "reason": "返回支柱 · 上级专题 · 共同主题 月付、倍率、设备",
+        "score": 19
+      },
+      {
+        "to": "tools/utilization",
+        "reason": "后续任务",
+        "score": 12
+      },
+      {
+        "to": "brands/kexinyun",
+        "reason": "共同主题 月付、倍率、设备",
+        "score": 8
+      }
+    ]
+  },
+  "research/cost/utilization/multiplier": {
+    "next": [
+      {
+        "to": "guides/data-usage",
+        "reason": "后续任务 · 共同主题 倍率、设备、流量",
+        "score": 22
+      },
+      {
+        "to": "tools/traffic-calculator",
+        "reason": "后续任务 · 共同主题 流量、下载",
+        "score": 17
+      },
+      {
+        "to": "tools/unit-cost",
+        "reason": "后续任务 · 共同主题 流量、配额",
+        "score": 16
+      }
+    ]
+  },
+  "research/cost/utilization/multiplier/reconcile": {
+    "next": [
+      {
+        "to": "guides/long-term",
+        "reason": "后续任务 · 共同主题 设备、重置、流量",
+        "score": 20
+      },
+      {
+        "to": "research/cost",
+        "reason": "返回支柱 · 共同主题 倍率、设备、重置",
+        "score": 13
+      },
+      {
+        "to": "tools/utilization",
+        "reason": "后续任务",
+        "score": 13
+      }
+    ]
+  },
+  "search": {
+    "next": []
+  },
+  "sitemap": {
+    "next": []
+  },
+  "brands/kexinyun": {
+    "next": [
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 月付、年付、实付",
+        "score": 21
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 设备、重置、续费",
+        "score": 20
+      },
+      {
+        "to": "brands",
+        "reason": "上级专题 · 共同主题 流量、优惠码、预算",
+        "score": 14
+      }
+    ]
+  },
+  "brands/twilight": {
+    "next": [
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 设备、续费、流量",
+        "score": 20
+      },
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 月付、年付、配额",
+        "score": 19
+      },
+      {
+        "to": "brands",
+        "reason": "上级专题 · 共同主题 流量、预算、支出",
+        "score": 14
+      }
+    ]
+  },
+  "brands/breeze": {
+    "next": [
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 设备、重置、年付",
+        "score": 20
+      },
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 年付、配额",
+        "score": 17
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      }
+    ]
+  },
+  "brands/flycat": {
+    "next": [
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 设备、流量、年付",
+        "score": 20
+      },
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 月付、年付、配额",
+        "score": 19
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务 · 共同主题 设备、线路",
+        "score": 18
+      }
+    ]
+  },
+  "brands/dalaoyun": {
+    "next": [
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 设备、续费、年付",
+        "score": 20
+      },
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 年付、实付、价格",
+        "score": 19
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      }
+    ]
+  },
+  "brands/firefly": {
+    "next": [
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 月付、年付、配额",
+        "score": 19
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 年付、整包",
+        "score": 16
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      }
+    ]
+  },
+  "brands/worryfree": {
+    "next": [
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 年付、配额、价格",
+        "score": 19
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 年付、计费、价格",
+        "score": 18
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      }
+    ]
+  },
+  "brands/flashleap": {
+    "next": [
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 年付、配额、价格",
+        "score": 19
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 年付、价格",
+        "score": 16
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      }
+    ]
+  },
+  "brands/civet": {
+    "next": [
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 月付、年付、配额",
+        "score": 19
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 设备、年付、计费",
+        "score": 18
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      }
+    ]
+  },
+  "brands/kuajie": {
+    "next": [
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      },
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务",
+        "score": 13
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务",
+        "score": 12
+      }
+    ]
+  },
+  "brands/weitu": {
+    "next": [
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 年付、配额、价格",
+        "score": 19
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 年付、价格",
+        "score": 16
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      }
+    ]
+  },
+  "brands/u1s1": {
+    "next": [
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 年付、配额",
+        "score": 17
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 年付、账期",
+        "score": 16
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      }
+    ]
+  },
+  "brands/guangsu": {
+    "next": [
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 月付、配额、价格",
+        "score": 19
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 整包、价格",
+        "score": 16
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      }
+    ]
+  },
+  "brands/sogo": {
+    "next": [
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 月付、配额",
+        "score": 17
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务",
+        "score": 12
+      }
+    ]
+  },
+  "brands/xingdao": {
+    "next": [
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 年付、配额",
+        "score": 17
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 年付、整包",
+        "score": 16
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      }
+    ]
+  },
+  "brands/ermao": {
+    "next": [
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 月付、年付、配额",
+        "score": 21
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 重置、续费、年付",
+        "score": 20
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      }
+    ]
+  },
+  "brands/yifan": {
+    "next": [
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      },
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务",
+        "score": 13
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务",
+        "score": 12
+      }
+    ]
+  },
+  "brands/global": {
+    "next": [
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 年付、配额",
+        "score": 17
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 年付、优惠码",
+        "score": 16
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      }
+    ]
+  },
+  "brands/yinshen": {
+    "next": [
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 月付、配额",
+        "score": 17
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 设备、流量",
+        "score": 16
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      }
+    ]
+  },
+  "brands/kuaili": {
+    "next": [
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 月付、年付、配额",
+        "score": 19
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 设备、年付",
+        "score": 16
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      }
+    ]
+  },
+  "brands/liulian": {
+    "next": [
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 月付、配额",
+        "score": 17
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 整包、记录",
+        "score": 16
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      }
+    ]
+  },
+  "brands/shandianshu": {
+    "next": [
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 月付、配额",
+        "score": 17
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务",
+        "score": 12
+      }
+    ]
+  },
+  "brands/huanqiu": {
+    "next": [
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 月付、配额",
+        "score": 17
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 流量、整包",
+        "score": 16
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      }
+    ]
+  },
+  "brands/shenxing": {
+    "next": [
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 配额、价格",
+        "score": 17
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 优惠码、价格",
+        "score": 16
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      }
+    ]
+  },
+  "brands/yunjiexian": {
+    "next": [
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      },
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务",
+        "score": 13
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务",
+        "score": 12
+      }
+    ]
+  },
+  "brands/yuzhou": {
+    "next": [
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 流量、传输、整包",
+        "score": 20
+      },
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 配额、单位成本",
+        "score": 17
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      }
+    ]
+  },
+  "brands/feiv": {
+    "next": [
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 传输、整包、价格",
+        "score": 18
+      },
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 配额、价格",
+        "score": 17
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      }
+    ]
+  },
+  "brands/ladder": {
+    "next": [
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 月付、配额",
+        "score": 17
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务",
+        "score": 12
+      }
+    ]
+  },
+  "brands/lingdong": {
+    "next": [
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 年付、整包、记录",
+        "score": 18
+      },
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 年付、配额",
+        "score": 17
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      }
+    ]
+  },
+  "brands/speedworld": {
+    "next": [
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 年付、配额、价格",
+        "score": 19
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 年付、价格",
+        "score": 16
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      }
+    ]
+  },
+  "brands/guangnian": {
+    "next": [
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 年付、配额",
+        "score": 17
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 年付、整包",
+        "score": 16
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      }
+    ]
+  },
+  "brands/wave": {
+    "next": [
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 月付、配额",
+        "score": 17
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 设备、传输",
+        "score": 16
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      }
+    ]
+  },
+  "brands/edge": {
+    "next": [
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 月付、年付、实付",
+        "score": 21
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 年付、优惠码",
+        "score": 16
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      }
+    ]
+  },
+  "brands/jilian": {
+    "next": [
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 传输、账期",
+        "score": 16
+      },
+      {
+        "to": "tools/brand-comparison",
+        "reason": "后续任务",
+        "score": 14
+      },
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务",
+        "score": 13
+      }
+    ]
+  },
+  "clients/windows": {
+    "next": [
+      {
+        "to": "research/peak-hours",
+        "reason": "后续任务 · 共同主题 设备、客户端、会议",
+        "score": 20
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 设备、上传、记录",
+        "score": 19
+      },
+      {
+        "to": "clients",
+        "reason": "上级专题 · 共同主题 设备、客户端、兼容性",
+        "score": 14
+      }
+    ]
+  },
+  "clients/macos": {
+    "next": [
+      {
+        "to": "clients/compatibility",
+        "reason": "后续任务 · 共同主题 设备、客户端、恢复",
+        "score": 22
+      },
+      {
+        "to": "research/peak-hours",
+        "reason": "后续任务 · 共同主题 设备、客户端、恢复",
+        "score": 20
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 设备、计费、记录",
+        "score": 19
+      }
+    ]
+  },
+  "clients/android": {
+    "next": [
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 设备、流量、传输",
+        "score": 21
+      },
+      {
+        "to": "clients/compatibility",
+        "reason": "后续任务 · 共同主题 设备、客户端、记录",
+        "score": 20
+      },
+      {
+        "to": "research/peak-hours",
+        "reason": "后续任务 · 共同主题 设备、客户端、流量",
+        "score": 20
+      }
+    ]
+  },
+  "clients/ios": {
+    "next": [
+      {
+        "to": "clients/compatibility",
+        "reason": "后续任务 · 共同主题 设备、客户端、下载",
+        "score": 22
+      },
+      {
+        "to": "research/peak-hours",
+        "reason": "后续任务 · 共同主题 设备、客户端、下载",
+        "score": 20
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 设备、记录",
+        "score": 17
+      }
+    ]
+  },
+  "clients/linux": {
+    "next": [
+      {
+        "to": "clients/compatibility",
+        "reason": "后续任务 · 共同主题 设备、客户端、恢复",
+        "score": 22
+      },
+      {
+        "to": "research/peak-hours",
+        "reason": "后续任务 · 共同主题 设备、客户端、恢复",
+        "score": 20
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 设备、记录",
+        "score": 17
+      }
+    ]
+  },
+  "clients/router": {
+    "next": [
+      {
+        "to": "clients/compatibility",
+        "reason": "后续任务 · 共同主题 设备、客户端、会议",
+        "score": 22
+      },
+      {
+        "to": "research/peak-hours",
+        "reason": "后续任务 · 共同主题 设备、客户端、会议",
+        "score": 20
+      },
+      {
+        "to": "guides/reliable-airports",
+        "reason": "后续任务 · 共同主题 设备、上传、记录",
+        "score": 19
+      }
+    ]
+  },
+  "tools/plan-finder": {
+    "next": [
+      {
+        "to": "guides/choose-plan",
+        "reason": "后续任务 · 返回支柱 · 共同主题 设备、流量、预算",
+        "score": 25
+      },
+      {
+        "to": "research/stability",
+        "reason": "后续任务 · 共同主题 设备、流量",
+        "score": 16
+      },
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务",
+        "score": 13
+      }
+    ]
+  },
+  "tools/traffic-calculator": {
+    "next": [
+      {
+        "to": "research/cost/utilization/multiplier",
+        "reason": "后续任务 · 共同主题 流量、下载",
+        "score": 18
+      },
+      {
+        "to": "guides/data-usage",
+        "reason": "后续任务 · 共同主题 流量、下载",
+        "score": 17
+      },
+      {
+        "to": "tools/plan-finder",
+        "reason": "后续任务",
+        "score": 12
+      }
+    ]
+  },
+  "tools/billing-comparison": {
+    "next": [
+      {
+        "to": "guides/choose-plan",
+        "reason": "后续任务 · 返回支柱 · 共同主题 月付、年付、支出",
+        "score": 25
+      },
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 月付、年付",
+        "score": 17
+      },
+      {
+        "to": "research/stability",
+        "reason": "后续任务",
+        "score": 12
+      }
+    ]
+  },
+  "tools/unit-cost": {
+    "next": [
+      {
+        "to": "guides/choose-plan",
+        "reason": "后续任务 · 返回支柱 · 共同主题 流量、实付、配额",
+        "score": 25
+      },
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务 · 共同主题 实付、配额",
+        "score": 17
+      },
+      {
+        "to": "research/stability",
+        "reason": "后续任务 · 共同主题 流量、配额",
+        "score": 16
+      }
+    ]
+  },
+  "tools/brand-comparison": {
+    "next": [
+      {
+        "to": "research/cost/utilization",
+        "reason": "后续任务 · 共同主题 设备、线路",
+        "score": 17
+      },
+      {
+        "to": "brands",
+        "reason": "后续任务",
+        "score": 14
+      },
+      {
+        "to": "clients/compatibility",
+        "reason": "后续任务",
+        "score": 12
+      }
+    ]
+  },
+  "tools/utilization": {
+    "next": [
+      {
+        "to": "guides/choose-plan",
+        "reason": "后续任务 · 返回支柱 · 共同主题 流量、配额",
+        "score": 23
+      },
+      {
+        "to": "research/stability",
+        "reason": "后续任务 · 共同主题 流量、配额",
+        "score": 16
+      },
+      {
+        "to": "compare/pricing",
+        "reason": "后续任务",
+        "score": 13
+      }
+    ]
+  },
+  "tools/metrics": {
+    "next": [
+      {
+        "to": "research/latency",
+        "reason": "后续任务 · 共同主题 延迟、抖动",
+        "score": 17
+      },
+      {
+        "to": "research/loss",
+        "reason": "后续任务",
+        "score": 14
+      },
+      {
+        "to": "research/history",
+        "reason": "后续任务",
+        "score": 12
+      }
+    ]
+  }
+}

@@ -1,0 +1,151 @@
+---
+import { pages, homeTitle } from "../lib/catalog";
+---
+
+<div class="box">
+  <label>
+    关键词
+    <input
+      id="q"
+      type="search"
+      placeholder="试试：可信云、晚高峰、Windows、60GB"
+      maxlength="80"
+    />
+  </label>
+  <div class="result" aria-live="polite" id="hits"></div>
+</div>
+<script
+  type="application/json"
+  id="catalog"
+  set:html={JSON.stringify([
+    {
+      slug: "home",
+      path: "/",
+      title: homeTitle,
+      desc: "从晚高峰和具体任务开始核对。",
+    },
+    ...pages.filter((p) => p.slug !== "search"),
+  ])}
+/>
+<script>
+  const catalog = JSON.parse(
+    document.querySelector("#catalog")!.textContent!,
+  ) as { title: string; slug: string; desc: string; path: string }[];
+  const q = document.querySelector<HTMLInputElement>("#q")!,
+    out = document.querySelector<HTMLElement>("#hits")!;
+  const norm = (s: string) =>
+    s
+      .toLowerCase()
+      .normalize("NFKC")
+      .replace(/[\s.\-_]/g, "");
+  let ticket = 0;
+  async function search() {
+    const now = ++ticket;
+    const raw = q.value
+      .trim()
+      .replace(/kexinyun|可芯云/i, "可信云")
+      .replace(/小火箭/i, "Shadowrocket")
+      .replace(/晚高峯/, "晚高峰");
+    const key = norm(raw).replace(/[^\p{L}\p{N}]/gu, "");
+    const targets = new Map<string, string>();
+    const query = /账单.*(差|设备)|gib/i.test(key)
+      ? "账单与设备"
+      : /倍率|重复扣/.test(key)
+        ? "计费流量"
+        : /晚高峰.*(卡|慢|怎么)/.test(key)
+          ? "晚高峰"
+          : /60gb.*够/i.test(key)
+            ? "60GB"
+            : raw;
+    if (!key) {
+      out.textContent = "输入关键词开始全文检索。";
+      return;
+    }
+    const rank = new Map<string, number>();
+    const matches = new Map<string, string>();
+    const focus = /账单.*(差|设备)|gib/i.test(key) ? "/research/cost/utilization/multiplier/reconcile/"
+      : /倍率|重复扣/.test(key) ? "/research/cost/utilization/multiplier/"
+      : /晚高峰/.test(key) ? "/research/peak-hours/"
+      : /60gb.*够/.test(key) ? "/guides/data-usage/"
+      : key === "shadowrocket" ? "/clients/compatibility/" : "";
+    const preferred = catalog.find(p=>p.slug.startsWith("brands/") &&
+      (p.slug === "brands/"+key || norm(p.title) === key+"品牌档案"))?.path || focus;
+    for (const p of catalog)
+      if (
+        norm(p.title + p.slug).includes(key) ||
+        (query !== raw && norm(p.title).includes(norm(query)))
+      )
+        matches.set(p.path, p.desc);
+    out.textContent = "正在检索…";
+    try {
+      const mod = "/pagefind/pagefind.js";
+      const engine = await import(/* @vite-ignore */ mod);
+      const found = await engine.search(query);
+      const list = await Promise.all(
+        found.results
+          .slice(0, 25)
+          .map(
+            (r: {
+              data: () => Promise<{
+                url: string;
+                excerpt: string;
+                sub_results?: { url: string; title: string }[];
+              }>;
+            }) => r.data(),
+          ),
+      );
+      for (const [index, r] of list.entries())
+        if (
+          (key.match(/[a-z0-9]+/g) || []).every((s) =>
+            norm(r.excerpt + r.url).includes(s),
+          )
+        ) {
+          const url = new URL(r.url, location.href);
+          rank.set(url.pathname,index);
+          const section = r.sub_results?.find(
+            (sub: { url: string }) =>
+              sub.url.includes("#s") && sub.url.split("#")[0] === url.pathname,
+          );
+          if (section) targets.set(url.pathname, section.url);
+          matches.set(url.pathname, r.excerpt.replace(/<[^>]+>/g, ""));
+        }
+    } catch {
+      for (const p of catalog)
+        if (norm(p.desc).includes(key)) matches.set(p.path, p.desc);
+    }
+    if (now !== ticket) return;
+    const score = (p: typeof catalog[number]) =>
+      (p.path === preferred ? 1000 : 0) +
+      (norm(p.title) === key ? 200 : norm(p.title).includes(key) ? 35 : 0) +
+      (rank.has(p.path) ? 30 - rank.get(p.path)! : 0);
+    const entries = catalog
+      .filter((p) => matches.has(p.path))
+      .sort((a,b) => score(b) - score(a));
+    out.textContent = entries.length
+      ? "显示 " + entries.length + " 个匹配页面"
+      : "未找到结果，请尝试更短的关键词。";
+    for (const p of entries) {
+      const a = document.createElement("a");
+      a.href = targets.get(p.path) || p.path;
+      a.className = "card action";
+      for (const [tag, str] of [
+        [
+          "small",
+          catalog.find((t) => t.slug === p.slug.split("/")[0])?.title || "专题",
+        ],
+        ["h3", p.title],
+        ["p", p.desc],
+        ["p", matches.get(p.path) || ""],
+      ]) {
+        if (tag === "p" && a.lastElementChild?.textContent === str) continue;
+        const el = document.createElement(tag);
+        el.textContent = str;
+        a.append(el);
+      }
+      out.append(a);
+    }
+  }
+  q.focus();
+  q.oninput = search;
+  search();
+</script>

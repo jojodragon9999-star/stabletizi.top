@@ -1,0 +1,68 @@
+[
+  {
+    "name": "Clash",
+    "version": "v1.18.0",
+    "installSource": "https://pkg.go.dev/github.com/Dreamacro/clash",
+    "publisher": "Go 包索引",
+    "publishedAt": "2023-08-17",
+    "platform": "Go 模块，非桌面 GUI",
+    "maintenance": "仅作历史参考，原仓库不可访问",
+    "license": "GPL-3.0",
+    "price": null
+  },
+  {
+    "name": "Clash Verge",
+    "version": "v1.3.8",
+    "installSource": "https://github.com/zzzgydi/clash-verge/releases/tag/v1.3.8",
+    "publisher": "zzzgydi",
+    "publishedAt": "2023-10-30",
+    "platform": "Windows、macOS、Linux",
+    "maintenance": "仓库已归档，仅供查阅",
+    "license": null,
+    "price": null
+  },
+  {
+    "name": "Clash Verge Rev",
+    "version": "v2.6.0",
+    "installSource": "https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.6.0",
+    "publisher": "clash-verge-rev",
+    "publishedAt": "2026-12-15",
+    "platform": "Windows、macOS、Linux",
+    "maintenance": "所列为发行快照",
+    "license": "GPL-3.0",
+    "price": null
+  },
+  {
+    "name": "Shadowrocket",
+    "version": "2.2.94",
+    "installSource": "https://apps.apple.com/us/app/shadowrocket/id932747118",
+    "publisher": "Shadow Launch Technology Limited",
+    "publishedAt": "2026-12-22",
+    "platform": "iOS 15.0 起",
+    "maintenance": "以本地商店上架状态为准",
+    "license": "商店使用条款",
+    "price": "美区 2.99 美元"
+  },
+  {
+    "name": "v2rayN",
+    "version": "7.25.6",
+    "installSource": "https://github.com/2dust/v2rayN/releases/tag/7.25.6",
+    "publisher": "2dust",
+    "publishedAt": "2026-10-11",
+    "platform": "Windows、macOS、Linux",
+    "maintenance": "所列为发行快照",
+    "license": "GPL-3.0",
+    "price": null
+  },
+  {
+    "name": "v2rayNG",
+    "version": "2.3.15",
+    "installSource": "https://github.com/2dust/v2rayNG/releases/tag/2.3.15",
+    "publisher": "2dust",
+    "publishedAt": "2026-11-01",
+    "platform": "Android",
+    "maintenance": "所列为发行快照",
+    "license": "GPL-3.0",
+    "price": null
+  }
+]

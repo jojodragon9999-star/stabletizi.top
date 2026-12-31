@@ -1,0 +1,30 @@
+---
+import { page, date } from "../lib/catalog";
+import { textFor } from "../lib/content";
+const paths = ["research/peak-hours", "research/stability", "stable-airports"];
+---
+
+<div class="cols">
+  {paths.map((slug) => {
+    const item = page("/" + slug + "/");
+    return (
+      <div class="card">
+        <h3>
+          <a href={item.path}>{item.title} ↗</a>
+        </h3>
+        <p>{item.desc}</p>
+        <p>
+          {slug.includes("peak")
+            ? "晚间用户"
+            : slug.includes("stability")
+              ? "评测读者"
+              : "长期订阅者"}{" "}
+          · {Math.max(1, Math.ceil(textFor(slug).length / 450))} 分钟
+        </p>
+        <small>
+          编辑分析 · {date} · <a href="/methodology/">研究方法</a>
+        </small>
+      </div>
+    );
+  })}
+</div>

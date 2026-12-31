@@ -1,0 +1,296 @@
+---
+import { nav, foot, entry } from "../lib/nav";
+import { site } from "../lib/data";
+
+import Icon from "./Icon.astro";
+import "../styles/base.css";
+import "../styles/hero.css";
+import "../styles/day.css";
+const { title, description, path, crumbs = [], article = false } = Astro.props;
+const url = site.domain + path;
+const priv = process.env.RELEASE !== "1";
+const kind = path === "/contact/" ? "ContactPage" : path === "/about/" ? "AboutPage"
+  : path === "/search/" ? "SearchResultsPage"
+  : article ? "Article" : "WebPage";
+const graph = [
+  {
+    "@type": "WebSite",
+    name: site.name,
+    alternateName: site.english,
+    url: site.domain + "/",
+  },
+  {
+    "@type": "Organization",
+    name: site.english,
+    url: site.domain + "/",
+    logo: site.domain + "/brand/icon.svg",
+  },
+  {
+    "@type": kind,
+    name: title,
+    headline: title,
+    description,
+    url,
+    inLanguage: "zh-CN",
+    ...(path === "/404/" ? {} : { dateModified: import.meta.env.DEV ? undefined : "__STZ_UPDATED__" }),
+  },
+  ...(!crumbs.length
+    ? []
+    : [
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: crumbs.map((c: string[], i: number) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: c[0],
+            item: site.domain + c[1],
+          })),
+        },
+      ]),
+];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title} - StableTizi</title>
+    <meta name="description" content={description} />
+    {(priv || ["/search/", "/404/"].includes(path)) && (
+      <meta name="robots" content="noindex,nofollow" />
+    )}
+    <link rel="canonical" href={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={site.domain + "/share.jpg"} />
+    <meta property="og:type" content={article ? "article" : "website"} />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="StableTizi"
+      href="/rss.xml"
+    />
+    {path === "/" && (
+      <>
+        <link
+          rel="preload"
+          as="image"
+          media="(max-width:760px)"
+          href="/img/night-sm.webp"
+        />
+        <link
+          rel="preload"
+          as="image"
+          media="(min-width:761px)"
+          href="/img/9-1600.webp"
+        />
+        <link
+          rel="preload"
+          as="image"
+          type="image/avif"
+          href="/img/0-480.avif"
+          fetchpriority="high"
+          media="(max-width:760px)"
+        />
+      </>
+    )}
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": graph,
+      })}
+    />
+  </head>
+  <body class={path === "/" ? "home" : "inner"}>
+    <a class="skip" href="#main">
+      跳至正文
+    </a>
+    <header>
+      <div class="head wrap">
+        <a class="logo" href="/">
+          <img src="/brand/icon.svg" width="51" height="51" alt="" />
+          <span>
+            {site.name}
+            <small>stabletizi.top</small>
+          </span>
+        </a>
+        <nav aria-label="主导航" id="navigation">
+          {nav.map(([name, p, ...items], i) => (
+            <div class="group">
+              <a href={"/" + p + "/"}>{name}</a>
+              <button
+                class="expand"
+                aria-label={"展开" + name}
+                aria-expanded="false"
+                aria-controls={"sub" + i}
+              >
+                <Icon name="chevron-down" size={14} />
+              </button>
+              <div id={"sub" + i} class="panel" hidden>
+                {items.map((s) => (
+                  <a href={entry(s).href}>
+                    {entry(s).label}
+                    <Icon name="arrow-up-right" size={15} />
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
+        </nav>
+        <div class="right">
+          <a href="/search/" class="find" aria-label="站内搜索">
+            <Icon name="search" size={19} />
+            <span>站内搜索</span>
+            <kbd>/</kbd>
+          </a>
+          <button
+            id="mobile"
+            aria-controls="navigation"
+            aria-expanded="false"
+            aria-label="切换导航"
+          >
+            <Icon name="menu" size={24} />
+            <Icon name="x" size={24} />
+          </button>
+        </div>
+      </div>
+    </header>
+    <main
+      id="main"
+      data-pagefind-body={
+        ["/search/", "/404/"].includes(path) ? undefined : "true"
+      }
+      data-pagefind-ignore={
+        ["/search/", "/404/"].includes(path) ? "all" : undefined
+      }
+    >
+      {crumbs.length > 0 && (
+        <nav aria-label="面包屑" data-pagefind-ignore class="wrap crumb">
+          {crumbs.map(([label, href]: string[], i: number) =>
+            i === crumbs.length - 1 ? (
+              <span>{label}</span>
+            ) : (
+              <>
+                <a href={href}>{label}</a> /{" "}
+              </>
+            ),
+          )}
+        </nav>
+      )}
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="footer">
+          <div>
+            <a class="logo" href="/">
+              <img src="/brand/icon.svg" alt="" width="48" height="48" />
+              <span>
+                {site.name}
+                <small>stabletizi.top</small>
+              </span>
+            </a>
+            <p>
+              从晚高峰表现到长期订阅成本，
+              <br />
+              为每次选择提供可复算的依据。
+            </p>
+            <a href={site.telegram} rel="noopener">
+              Telegram · @yzq1529561465
+            </a>
+          </div>
+          {foot.map(([name, ...items]) => (
+            <div>
+              <strong>{name}</strong>
+              {items.map((s) => (
+                <a href={entry(s).href}>{entry(s).label}</a>
+              ))}
+            </div>
+          ))}
+        </div>
+        <div class="bottom">
+          © {site.date.slice(0, 4)} StableTizi{" "}
+          <span>STELLAR STEPS · 星阶探索计划</span>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const header = document.querySelector("header")!,
+        mobile = document.getElementById("mobile")!;
+      const nav = document.getElementById("navigation")!;
+      const expands = document.querySelectorAll<HTMLButtonElement>(".expand");
+      function set(t: Element, state: boolean) {
+        t.setAttribute("aria-expanded", String(state));
+        document
+          .getElementById(t.getAttribute("aria-controls")!)!
+          .toggleAttribute("hidden", !state && t !== mobile);
+      }
+      function close() {
+        expands.forEach((b) => set(b, false));
+      }
+      mobile.onclick = () => {
+        close();
+        const flag = !nav.classList.contains("open");
+        nav.classList.toggle("open", flag);
+        set(mobile, flag);
+      };
+      expands.forEach(
+        (b) =>
+          (b.onclick = () => {
+            const flag = b.getAttribute("aria-expanded") !== "true";
+            close();
+            set(b, flag);
+            if (flag)
+              (b.nextElementSibling!.firstElementChild as HTMLElement).focus();
+          }),
+      );
+      function dismiss() {
+        close();
+        nav.classList.remove("open");
+        set(mobile, false);
+      }
+      document.addEventListener("click", (e) => {
+        if (
+          !(e.target as Element).closest("header") ||
+          (e.target as Element).closest("a")
+        )
+          dismiss();
+      });
+      header.addEventListener("focusout", (e) => {
+        if (e.relatedTarget && !header.contains(e.relatedTarget as Node))
+          dismiss();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          const active = header.querySelector<HTMLButtonElement>(
+            ".expand[aria-expanded=true]",
+          );
+          if (active) {
+            close();
+            active.focus();
+          } else if (nav.classList.contains("open")) {
+            dismiss();
+            mobile.focus();
+          }
+        }
+        if (
+          e.key === "/" &&
+          !(e.target as Element).closest("input,select,textarea")
+        ) {
+          e.preventDefault();
+          location.href = "/search/";
+        }
+      });
+      function scrollHeader() {
+        header.classList.toggle("scrolled", scrollY > 20);
+      }
+      scrollHeader();
+      window.addEventListener("scroll", scrollHeader, { passive: true });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,77 @@
+---
+import { plans, brands } from "../lib/data";
+const { id } = Astro.props;
+const brand = brands.find((b) => b.id === id)!;
+const pool = plans
+  .filter((p) => p.brand === id && !p.pending && p.period === "m")
+  .sort((a, b) => a.price - b.price || a.gb - b.gb || a.id.localeCompare(b.id));
+const cases = [60, 150, 151, 300].map((gb) => ({
+  gb,
+  p: pool.find((p) => p.gb >= gb),
+}));
+const x = cases[1].p,
+  y = cases[2].p;
+---
+
+<section class="box evidence" id="usage-check">
+  <h2>{brand.name}每月用 150 GB，哪一档能覆盖？</h2>
+  {pool.length ? (
+    <>
+      <p>
+        {x ? (
+          <>
+            按清单内最低合格标价，{x.name} 每月 ¥{x.price}，用量达到 150 GB
+            后还剩 {x.gb - 150} GB。
+            {y ? (
+              x.id === y.id ? (
+                "再增加 1 GB 仍在该档额度内。"
+              ) : (
+                <>
+                  增加到 151 GB 后，最低合格支出变为 ¥{y.price}，每月多付 ¥
+                  {(y.price - x.price).toFixed(2)}。
+                </>
+              )
+            ) : (
+              "再多使用 1 GB 就没有符合条件的明确月付记录。"
+            )}
+          </>
+        ) : (
+          "清单没有能覆盖 150 GB 的明确月付报价。"
+        )}
+      </p>
+      <div class="scroll" role="region" aria-label="用量匹配结果" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>计费需求</th>
+              <th>最低合格月付档</th>
+              <th>单月标价</th>
+              <th>闲置配额</th>
+            </tr>
+          </thead>
+          <tbody>
+            {cases.map(({ gb, p }) => (
+              <tr>
+                <th scope="row">{gb} GB</th>
+                <td>{p?.name || "暂无明确报价"}</td>
+                <td>{p ? "¥" + p.price : "—"}</td>
+                <td>{p ? p.gb - gb + " GB" : "—"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        资料源于 V2.2 的 {pool.length}{" "}
+        档明确月付记录，报价日期未知。仅按标价、配额筛选，未核验购买资格，不含优惠及起价。
+        <a href="/research/cost/utilization/">查看筛选方法与全样本</a>
+      </p>
+    </>
+  ) : (
+    <p>
+      只有起步价或未明确的计费条件，无法确认 150 GB
+      对应的日常月费。先查单次付款、发放次数和续费条件，再与
+      <a href="/compare/pricing/">其他月付报价</a>比较。
+    </p>
+  )}
+</section>

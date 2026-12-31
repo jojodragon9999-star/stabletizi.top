@@ -1,0 +1,12 @@
+---
+import answers from "../data/answers.json";
+const { slug } = Astro.props;
+const row = (answers as Record<string, string[]>)[slug];
+---
+
+{row && (
+  <section class="answer" id="answer">
+    <h2>{row[0]}</h2>
+    <p>{row[1]}</p>
+  </section>
+)}

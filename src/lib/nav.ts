@@ -1,0 +1,87 @@
+export const nav = [
+  [
+    "品牌库",
+    "brands",
+    "全部品牌|brands",
+    "品牌列表|brands/#featured",
+    "品牌档案|brands/kexinyun",
+    "品牌比较|tools/brand-comparison",
+  ],
+  [
+    "套餐对比",
+    "compare",
+    "年付方案|compare/pricing/#year",
+    "季付方案|compare/pricing/#quarter",
+    "月付方案|compare/pricing/#month",
+    "不限时包|compare/pricing/#once",
+    "流量预算|guides/data-usage",
+    "预算拐点|research/budget-breakpoints",
+    "年付与月付|compare/monthly-vs-yearly",
+  ],
+  [
+    "稳定性研究",
+    "research",
+    "晚高峰|research/peak-hours",
+    "延迟与抖动|research/latency",
+    "丢包|research/loss",
+    "线路原理|lines",
+    "评测方法|research/stability",
+    "历史观察|research/history",
+  ],
+  [
+    "客户端",
+    "clients",
+    ...["Windows", "macOS", "Android", "iOS", "Linux", "路由器"].map(
+      (p, i) => p + "|clients/" + (i === 5 ? "router" : p.toLowerCase()),
+    ),
+  ],
+  [
+    "工具箱",
+    "tools",
+    "套餐选择器|tools/plan-finder",
+    "流量计算器|tools/traffic-calculator",
+    "年付月付对比|tools/billing-comparison",
+    "单位流量成本|tools/unit-cost",
+    "品牌对比器|tools/brand-comparison",
+    "流量利用率|tools/utilization",
+    "网络指标解释|tools/metrics",
+  ],
+];
+export const foot = [
+  [
+    "探索",
+    "品牌目录|brands",
+    "选购指南|guides",
+    "研究方法|methodology",
+    "工具箱|tools",
+    "客户端|clients",
+  ],
+  [
+    "知识",
+    "线路原理|lines",
+    "网络知识|knowledge",
+    "使用场景|scenarios",
+    "常见问题|questions",
+    "参考资源|resources",
+  ],
+  [
+    "关于",
+    "关于本站|about",
+    "编辑政策|editorial-policy",
+    "推广说明|disclosure",
+    "隐私政策|privacy",
+    "免责声明|disclaimer",
+  ],
+  [
+    "支持",
+    "资料纠错|correction",
+    "联系方式|contact",
+    "更新记录|changelog",
+    "站点地图|sitemap",
+    "站内搜索|search",
+  ],
+];
+export function entry(s: string) {
+  const [label, p] = s.split("|");
+  return { label, href: "/" + p + (p.includes("#") ? "" : "/") };
+}

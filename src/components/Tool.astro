@@ -1,0 +1,310 @@
+---
+import Directory from "./Directory.astro";
+import { brands, plans, site } from "../lib/data";
+const { id } = Astro.props;
+const finder = id === "plan-finder",
+  dir = id === "brands",
+  compare = id === "brand-comparison";
+const numbers: Record<
+  string,
+  [string, string, number, number?, number?, number?][]
+> = {
+  "traffic-calculator": [
+    ["hours", "每次视频时长（小时）", 1, 0, 24, 0.25],
+    ["freq", "每天观看次数", 1, 0, 100, 1],
+    ["rate", "视频码率（Mbps）", 4, 0, 500, 0.1],
+    ["downloads", "每月下载（GB）", 5],
+    ["work", "每月办公（GB）", 3],
+    ["ai", "每月 AI 文件（GB）", 2],
+    ["days", "每月天数", 25, 1, 31, 1],
+    ["reserve", "额外预留（%）", 20, 0, 200, 1],
+    ["budget", "月均预算（元）", 25],
+  ],
+  "billing-comparison": [
+    ["year", "年付总价（元）", 96],
+    ["month", "等价月价假设（元）", 10],
+    ["months", "预计使用月数", 10, 1, 12, 1],
+  ],
+  "unit-cost": [
+    ["price", "实付（元）", 96],
+    ["gb", "每月配额或整包（GB）", 60, 0.01],
+    ["used", "周期实际用量（GB）", 360],
+  ],
+  utilization: [
+    ["used", "周期已用（GB）", 42],
+    ["gb", "周期配额（GB）", 60, 0.01],
+  ],
+  metrics: [
+    ["latency", "延迟中位数（ms）", 0],
+    ["jitter", "相邻延迟平均绝对差（ms）", 0],
+    ["loss", "丢包率（%）", 0, 0, 100],
+  ],
+};
+const selects = [
+  [
+    "period",
+    "计费周期",
+    "|全部周期",
+    "m|月付",
+    "q|季付",
+    "y|年付",
+    "o|一次性 / 不限时",
+  ],
+  ["device", "设备需求", "|不限制", "1|资料提到多设备", "2|资料提到不限设备"],
+  [
+    "client",
+    "客户端",
+    "|不限制",
+    "1|资料提到自带客户端",
+    "2|已核验第三方兼容性",
+  ],
+  ...(finder
+    ? [
+        [
+          "scene",
+          "使用场景",
+          "|日常浏览",
+          "office|办公 / 会议",
+          "video|视频 / 下载",
+          "proof|需已验证的 AI 或流媒体支持",
+        ],
+      ]
+    : [
+        [
+          "line",
+          "线路资料",
+          "|不限",
+          "IEPL|提到 IEPL",
+          "IPLC|提到 IPLC",
+          "BGP|提到 BGP",
+        ],
+        ["state", "核验状态", "|不限", "pending|待核验", "verified|已核验"],
+      ]),
+];
+---
+
+<form id="decision-form" class="box tool" data-tool={id}>
+  {finder && (
+    <div class="row">
+      <label style="flex:1">
+        快速输入
+        <input
+          name="query"
+          maxlength="90"
+          placeholder="例如 一年100元 每月60GB"
+        />
+      </label>
+      <button type="button" class="pill action parse">
+        识别条件
+      </button>
+    </div>
+  )}
+  {(finder || dir) && (
+    <div class="grid">
+      {dir && (
+        <label>
+          搜索品牌
+          <input name="brand" type="search" placeholder="品牌名称或别名" />
+        </label>
+      )}
+      {(finder
+        ? [
+            ["month", "月均预算"],
+            ["year", "全年预算"],
+            ["once", "单次支付上限"],
+          ]
+        : [["once", "实付上限"]]
+      ).map(([key, label]) => (
+        <label>
+          {label}（元）
+          <input
+            type="number"
+            name={key}
+            min="0"
+            max="10000000"
+            step=".01"
+            placeholder="不限"
+          />
+        </label>
+      ))}
+      <label>
+        最低流量（GB）
+        <input
+          name="gb"
+          type="number"
+          min="0"
+          max="1000000"
+          step=".01"
+          placeholder="每月或整包"
+        />
+      </label>
+      {selects.map(([k, l, ...options]) => (
+        <label>
+          {l}
+          <select name={k}>
+            {options.map((o) => (
+              <option value={o.split("|")[0]}>{o.split("|")[1]}</option>
+            ))}
+          </select>
+        </label>
+      ))}
+    </div>
+  )}
+  {compare && (
+    <div class="grid">
+      {[0, 1, 2, 3].map((i) => (
+        <label>
+          品牌 {i + 1}
+          <select name={"b" + i}>
+            <option value="">请选择</option>
+            {brands.map((b, j) => (
+              <option value={b.id} selected={j === i && i < 2}>
+                {b.name}
+              </option>
+            ))}
+          </select>
+        </label>
+      ))}
+    </div>
+  )}
+  {id === "traffic-calculator" && (
+    <label>
+      视频画质（码率假设，可改）
+      <select name="quality">
+        <option value="1">标清 · 1 Mbps</option>
+        <option selected value="4">
+          高清 · 4 Mbps
+        </option>
+        <option value="15">超高清 · 15 Mbps</option>
+        <option value="">自定义</option>
+      </select>
+    </label>
+  )}
+  {id === "unit-cost" && (
+    <label>
+      配额方式
+      <select name="period">
+        <option value="y">全年 12 份等额月配额</option>
+        <option value="m">月付</option>
+        <option value="o">整包</option>
+      </select>
+    </label>
+  )}
+  {numbers[id] && (
+    <div class="grid action">
+      {numbers[id].map(([key, l, v, min = 0, max = 100000, step = 0.01]) => (
+        <label>
+          {l}
+          <input
+            name={key}
+            type="number"
+            min={min}
+            max={max}
+            step={step}
+            required
+            value={id === "metrics" ? undefined : v}
+          />
+          {id === "traffic-calculator" && (
+            <input
+              type="range"
+              aria-label={l + "滑块"}
+              data-bind={key}
+              min={min}
+              max={Math.min(max, 500)}
+              step={step}
+              value={v}
+            />
+          )}
+        </label>
+      ))}
+    </div>
+  )}
+  <div class="chips action">
+    <button class="primary" type="submit">
+      {dir
+        ? "筛选品牌"
+        : compare
+          ? "对比品牌"
+          : finder
+            ? "匹配套餐"
+            : "立即计算"}
+    </button>
+    <button class="pill" type="reset">
+      重置
+    </button>
+  </div>
+  {(finder || dir || compare) && (
+    <p class="note">
+      V2.2 资料快照 · {site.date}{" "}
+      录入，原始时间未知，未核验在售价。品牌描述不代表每档保证。
+      {finder &&
+        "1 TB 按 1000 GB 换算。输入 AI 或流媒体时只匹配有核验证据的档位。季付金额按单次付款筛选。排除起价、读数待复核档和无法证实的硬条件。月均上限允许年付折算，年度预算按连续使用 12 个月核算。一次性包仅按整包与单次上限筛选。"}
+    </p>
+  )}
+  {numbers[id] && (
+    <p class="note">
+      {id === "metrics"
+        ? "请填写自己的观测数据。"
+        : "默认输入是可修改的计算假设。"}{" "}
+      数据仅在本机处理。
+    </p>
+  )}
+  <div class="result" aria-live="polite"></div>
+</form>
+{dir && <Directory />}
+{(dir || finder || compare || id === "traffic-calculator") && (
+  <script
+    type="application/json"
+    class="dataset"
+    set:html={JSON.stringify({
+      brands: brands.map(
+        ({
+          id,
+          name,
+          aliases,
+          lineType,
+          deviceLimit,
+          clientSupport,
+          lastVerifiedAt,
+        }) => ({
+          id,
+          name,
+          aliases,
+          lineType,
+          deviceLimit,
+          clientSupport,
+          lastVerifiedAt,
+        }),
+      ),
+      plans: plans
+        .filter(
+          (p) =>
+            id !== "traffic-calculator" || (p.period !== "o" && !p.pending),
+        )
+        .map(
+          ({
+            brand,
+            id,
+            name,
+            price,
+            gb,
+            period,
+            pending,
+            priceNote,
+            quotaPending,
+          }) => ({
+            brand,
+            id,
+            name,
+            price,
+            gb,
+            period,
+            pending,
+            priceNote,
+            quotaPending,
+          }),
+        ),
+    })}
+  />
+)}
+<script src="../lib/tools.js"></script>

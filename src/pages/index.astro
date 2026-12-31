@@ -1,0 +1,148 @@
+---
+import Shell from "../components/Shell.astro";
+import Answer from "../components/Answer.astro";
+import Hero from "../components/Hero.astro";
+import Icon from "../components/Icon.astro";
+import Tool from "../components/Tool.astro";
+import FAQ from "../components/FAQ.astro";
+import Brands from "../components/Brands.astro";
+import Study from "../components/Study.astro";
+import Links from "../components/Links.astro";
+import Article from "../components/Article.astro";
+import { homeTitle, platforms } from "../lib/catalog";
+import { plans, unit } from "../lib/data";
+---
+
+<Shell
+  path="/"
+  title={homeTitle}
+  description="稳定梯子推荐整理机场套餐、线路资料、客户端兼容性与晚高峰稳定性研究方法，提供流量计算、价格比较和长期订阅选择指南。"
+>
+  <Hero />
+  <div class="wrap">
+    <Answer slug="home" />
+    <section>
+      <div class="row">
+        <h2>选购指南</h2>
+        <a href="/guides/">全部指南 →</a>
+      </div>
+      <div class="cols">
+        {["晚高峰怎么看", "套餐怎么算", "客户端怎么选"].map((name, i) => (
+          <a
+            class="art card"
+            href={
+              ["/research/peak-hours/", "/guides/choose-plan/", "/clients/"][i]
+            }
+          >
+            <small>GUIDE 0{i + 1}</small>
+            <h3>{name}</h3>
+            <Icon name="arrow-right" size={24} />
+            <picture class="iconpic">
+              <source
+                type="image/avif"
+                srcset={"/img/" + (5 + i) + "-288.avif"}
+              />
+              <img
+                loading="lazy"
+                width="460"
+                height="460"
+                src={"/img/" + (5 + i) + "-460.webp"}
+                alt=""
+              />
+            </picture>
+          </a>
+        ))}
+      </div>
+    </section>
+    <section class="block research box">
+      <div>
+        <span class="eyebrow">STABLETIZI RESEARCH</span>
+        <h2>稳定性研究</h2>
+        <p>
+          一次测速，能解释整晚的体验吗？从任务完成率、延迟分布和失败记录入手，学习如何比较两个时段。现阶段提供研究方法，尚无独立网络实测。
+        </p>
+        <Links
+          compact
+          paths={[
+            "methodology",
+            "research/latency",
+            "research/peak-hours",
+            "research/history",
+            "research/budget-breakpoints",
+            "research/cost/utilization",
+          ]}
+        />
+      </div>
+      <img
+        loading="lazy"
+        width="460"
+        height="460"
+        src="/img/8-288.avif"
+        alt="玻璃棱镜与星光"
+      />
+    </section>
+    <section class="block">
+      <div class="row">
+        <h2>每月需要多少流量？</h2>
+        <a href="/tools/">全部工具 →</a>
+      </div>
+      <Tool id="traffic-calculator" />
+    </section>
+    <section class="block">
+      <Brands />
+    </section>
+    <section class="block">
+      <div class="row">
+        <h2>套餐真实成本</h2>
+        <a href="/compare/pricing/">对比全部套餐 →</a>
+      </div>
+      <div class="cols">
+        {[0, 1, 5].map((i) => {
+          const p = plans[i];
+          return (
+            <a class="card" href="/brands/kexinyun/pricing/">
+              <h3>可信云 · {p.name}</h3>
+              <b class="big">¥{unit(p).toFixed(4)} / GB</b>
+              <p>
+                ¥{p.price} ÷{" "}
+                {p.period === "y" ? "(" + p.gb + "GB × 12)" : p.gb + "GB"} ·{" "}
+                {p.period === "o"
+                  ? "一次性"
+                  : p.period === "y"
+                    ? "年付"
+                    : "月付"}
+              </p>
+            </a>
+          );
+        })}
+      </div>
+      <p class="note">
+        按初始配额计算，年费小礼包一次付清，月均 8 元。实际每 GB
+        成本取决于已用量，重置时间与到期结余规则待核。
+        <a href="/research/cost/">查看证据与公式</a>
+      </p>
+    </section>
+    <section class="block">
+      <div class="row">
+        <h2>研究与深度指南</h2>
+        <a href="/research/">研究中心 →</a>
+      </div>
+      <Study />
+    </section>
+    <section class="block">
+      <div class="row">
+        <h2>客户端知识中心</h2>
+        <a href="/clients/">查看兼容性 →</a>
+      </div>
+      <Links compact paths={platforms.map((p) => "clients/" + p[0])} />
+    </section>
+    <section class="block">
+      <h2>常见问题</h2>
+      <FAQ />
+    </section>
+    <section class="block">
+      <h2>稳定梯子推荐综合指南</h2>
+      <Article slug="home" />
+    </section>
+  </div>
+</Shell>

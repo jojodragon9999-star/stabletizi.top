@@ -1,0 +1,242 @@
+[
+  {
+    "id": "kexinyun-0",
+    "name": "年费小礼包",
+    "brand": "kexinyun",
+    "price": 96,
+    "gb": 60,
+    "period": "y",
+    "rawTraffic": "60GB",
+    "pending": false
+  },
+  {
+    "id": "kexinyun-1",
+    "name": "基础版Basic",
+    "brand": "kexinyun",
+    "price": 25,
+    "gb": 150,
+    "period": "m",
+    "rawTraffic": "150GB",
+    "pending": false
+  },
+  {
+    "id": "kexinyun-2",
+    "name": "标准版Standard",
+    "brand": "kexinyun",
+    "price": 50,
+    "gb": 300,
+    "period": "m",
+    "rawTraffic": "300GB",
+    "pending": false
+  },
+  {
+    "id": "kexinyun-3",
+    "name": "专业版Pro",
+    "brand": "kexinyun",
+    "price": 100,
+    "gb": 600,
+    "period": "m",
+    "rawTraffic": "600GB",
+    "pending": false
+  },
+  {
+    "id": "kexinyun-4",
+    "name": "旗舰版Ultimate",
+    "brand": "kexinyun",
+    "price": 200,
+    "gb": 1500,
+    "period": "m",
+    "rawTraffic": "1.5TB",
+    "pending": false
+  },
+  {
+    "id": "kexinyun-5",
+    "name": "轻量不限时包",
+    "brand": "kexinyun",
+    "price": 50,
+    "gb": 50,
+    "period": "o",
+    "rawTraffic": "50GB",
+    "pending": false
+  },
+  {
+    "id": "twilight-0",
+    "name": "基础版",
+    "brand": "twilight",
+    "price": 20,
+    "gb": 120,
+    "period": "m",
+    "rawTraffic": "120GB",
+    "pending": false
+  },
+  {
+    "id": "twilight-1",
+    "name": "进阶版",
+    "brand": "twilight",
+    "price": 40,
+    "gb": 240,
+    "period": "m",
+    "rawTraffic": "240GB",
+    "pending": false
+  },
+  {
+    "id": "twilight-2",
+    "name": "高阶版",
+    "brand": "twilight",
+    "price": 100,
+    "gb": 700,
+    "period": "m",
+    "rawTraffic": "700GB",
+    "pending": false
+  },
+  {
+    "id": "twilight-3",
+    "name": "旗舰版",
+    "brand": "twilight",
+    "price": 180,
+    "gb": 1500,
+    "period": "m",
+    "rawTraffic": "1500GB",
+    "pending": false
+  },
+  {
+    "id": "twilight-5",
+    "name": "不限时轻量包",
+    "brand": "twilight",
+    "price": 219,
+    "gb": 150,
+    "period": "o",
+    "rawTraffic": "150GB",
+    "pending": false
+  },
+  {
+    "id": "twilight-6",
+    "name": "不限时标准包",
+    "brand": "twilight",
+    "price": 529,
+    "gb": 400,
+    "period": "o",
+    "rawTraffic": "400GB",
+    "pending": false
+  },
+  {
+    "id": "breeze-0",
+    "name": "清风",
+    "brand": "breeze",
+    "price": 137,
+    "gb": 100,
+    "period": "y",
+    "rawTraffic": "100GB",
+    "pending": false
+  },
+  {
+    "id": "breeze-1",
+    "name": "乘风",
+    "brand": "breeze",
+    "price": 27,
+    "gb": 200,
+    "period": "m",
+    "rawTraffic": "200GB",
+    "pending": false
+  },
+  {
+    "id": "breeze-2",
+    "name": "破风",
+    "brand": "breeze",
+    "price": 57,
+    "gb": 500,
+    "period": "m",
+    "rawTraffic": "500GB",
+    "pending": false
+  },
+  {
+    "id": "breeze-3",
+    "name": "御风",
+    "brand": "breeze",
+    "price": 127,
+    "gb": 1200,
+    "period": "m",
+    "rawTraffic": "1200GB",
+    "pending": false
+  },
+  {
+    "id": "breeze-4",
+    "name": "信风不限时",
+    "brand": "breeze",
+    "price": 200,
+    "gb": 270,
+    "period": "o",
+    "rawTraffic": "270GB",
+    "pending": false
+  },
+  {
+    "id": "breeze-5",
+    "name": "长风不限时",
+    "brand": "breeze",
+    "price": 370,
+    "gb": 570,
+    "period": "o",
+    "rawTraffic": "570GB",
+    "pending": false
+  },
+  {
+    "id": "flycat-0",
+    "name": "年付",
+    "brand": "flycat",
+    "price": 84,
+    "gb": 50,
+    "period": "y",
+    "rawTraffic": "50GB",
+    "pending": false
+  },
+  {
+    "id": "flycat-1",
+    "name": "基础",
+    "brand": "flycat",
+    "price": 25,
+    "gb": 150,
+    "period": "m",
+    "rawTraffic": "150GB",
+    "pending": false
+  },
+  {
+    "id": "flycat-2",
+    "name": "星环",
+    "brand": "flycat",
+    "price": 45,
+    "gb": 300,
+    "period": "m",
+    "rawTraffic": "300GB",
+    "pending": false
+  },
+  {
+    "id": "flycat-3",
+    "name": "银河",
+    "brand": "flycat",
+    "price": 85,
+    "gb": 600,
+    "period": "m",
+    "rawTraffic": "600GB",
+    "pending": false
+  },
+  {
+    "id": "flycat-4",
+    "name": "高阶",
+    "brand": "flycat",
+    "price": 150,
+    "gb": 1000,
+    "period": "m",
+    "rawTraffic": "1000GB",
+    "pending": false
+  },
+  {
+    "id": "flycat-5",
+    "name": "一次性",
+    "brand": "flycat",
+    "price": 680,
+    "gb": 1000,
+    "period": "o",
+    "rawTraffic": "1000GB",
+    "pending": false
+  }
+]

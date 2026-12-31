@@ -1,0 +1,12 @@
+---
+import { faq } from "../lib/catalog";
+---
+
+<div>
+  {faq.map(([q, a]) => (
+    <details>
+      <summary>{q}</summary>
+      <p>{a}</p>
+    </details>
+  ))}
+</div>

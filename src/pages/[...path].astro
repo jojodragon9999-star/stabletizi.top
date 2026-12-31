@@ -1,0 +1,297 @@
+---
+import Answer from "../components/Answer.astro";
+import intents from "../data/intents.json";
+import Usage from "../components/Usage.astro";
+import BrandLens from "../components/BrandLens.astro";
+import Meter from "../components/Meter.astro";
+import Shell from "../components/Shell.astro";
+import Observation from "../components/Observation.astro";
+import CostDistribution from "../components/CostDistribution.astro";
+import Tool from "../components/Tool.astro";
+import FAQ from "../components/FAQ.astro";
+
+import Links from "../components/Links.astro";
+import Prices from "../components/Prices.astro";
+import Article from "../components/Article.astro";
+import Search from "../components/Search.astro";
+import { pages, page, platforms, date, pillars } from "../lib/catalog";
+import { featured, brands, plans, clients, site } from "../lib/data";
+import Registration from "../components/Registration.astro";
+import Breakpoints from "../components/Breakpoints.astro";
+import { textFor } from "../lib/content";
+export function getStaticPaths() {
+  return pages.map((item) => ({
+    params: { path: item.slug },
+    props: { item },
+  }));
+}
+const {
+  item: { slug: s, path, title, desc },
+} = Astro.props;
+const [group, id, sub] = s.split("/");
+const crumbs = [
+  ["首页", "/"],
+  ...s.split("/").map((_, i) => {
+    const p = page(
+      "/" +
+        s
+          .split("/")
+          .slice(0, i + 1)
+          .join("/") +
+        "/",
+    );
+    return [p.title, p.path];
+  }),
+];
+const brand = group === "brands" ? brands.find((b) => b.id === id) : null;
+const platform =
+  group === "clients" ? platforms.find((p) => p[0] === id) : null;
+const children = pages
+  .filter(
+    (p) =>
+      p.slug.startsWith(s + "/") &&
+      p.slug.split("/").length === s.split("/").length + 1,
+  )
+  .map((p) => p.slug);
+const intent = intents[s as keyof typeof intents];
+const extra = intent.next.map((t) => t.to);
+const k = featured[0];
+---
+
+<Shell
+  path={path}
+  title={title}
+  description={desc}
+  crumbs={crumbs}
+  article={!!textFor(s) && (s.includes("/") || ["stable-airports","methodology"].includes(s))}
+>
+  <div class="wrap">
+    <div class="intro" data-section={group}>
+      <h1 data-pagefind-meta="title">{title}</h1>
+      <p>{desc}</p>
+      {!textFor(s) && (
+        <div class="meta">
+          更新于 <time>{import.meta.env.DEV ? date : "__STZ_UPDATED__"}</time> · <a href="/correction/">资料纠错</a>
+        </div>
+      )}
+    </div>
+    <Answer slug={s} />
+    {s === "brands" && (
+      <>
+        <div class="row dirHead">
+          <h2>筛选品牌</h2>
+          <span>34 家收录 · {plans.length} 档报价 · 21 家提供优惠码</span>
+        </div>
+        <Tool id="brands" />
+      </>
+    )}
+    {brand && !sub && (
+      <>
+        <div class="box">
+          <div class="row">
+            {brand.featured && (
+              <img
+                src={"/img/" + featured.indexOf(brand) + "-320.webp"}
+                width="110"
+                height="110"
+                alt={site.characters[featured.indexOf(brand)]}
+              />
+            )}
+            <div>
+              <h2>
+                {brand.name} {brand.aliases[0] || ""}
+              </h2>
+              <small>V2.2 清单 · 资料快照 · 未核验</small>
+            </div>
+            <a class="primary" href="#pricing">
+              查看套餐 ↓
+            </a>
+            <a href="#registration">注册与优惠 ↓</a>
+          </div>
+          <div class="grid">
+            {[
+              ["线路", brand.lineType],
+              [
+                "协议",
+                brand.id === "kexinyun" ? "资料冲突，待核对" : brand.protocols,
+              ],
+              ["设备", brand.deviceLimit],
+              ["客户端", brand.clientSupport],
+              ["支付", brand.paymentMethods?.join("、")],
+              ["退款说明", brand.refundPolicy],
+            ].map(([label, v]) => (
+              <div>
+                <small>{label}</small>
+                <p>{v || "待核验"}</p>
+              </div>
+            ))}
+          </div>
+          <p class="note">
+            以上为清单中的品牌描述，具体套餐适用范围待核。原始资料时间未知，
+            {date} 录入。
+          </p>
+        </div>
+        <div class="block" id="pricing">
+          <h2>套餐与付款条件</h2>
+          <Prices id={id} />
+        </div>
+      </>
+    )}
+    {brand && !sub && <BrandLens id={id} />}
+    {s === "research/cost/utilization" && <Usage />}
+    {s === "research/cost/utilization/multiplier" && <Meter />}
+    {brand && (
+      <div id="registration" class="box deal">
+        <Registration id={brand.id} />
+      </div>
+    )}
+    {s === "research/budget-breakpoints" && <Breakpoints />}
+    {s === "brands/kexinyun/pricing" && (
+      <>
+        <h2>可信云各周期清单</h2>
+        <Prices id={k.id} />
+      </>
+    )}
+    {s === "compare/pricing" && (
+      <>
+        <h2>按付款周期查看套餐</h2>
+        <Prices />
+      </>
+    )}
+    {s === "research/cost" && (
+      <>
+        <h2>首批样本的配额与名义成本</h2>
+        <Prices study />
+      </>
+    )}
+    {group === "tools" && id && <Tool id={id} />}
+    {s === "questions" && <FAQ />}
+    {s === "search" && <Search />}
+    {s === "sitemap" && (
+      <div class="cols">
+        {pages
+          .filter((p) => !p.slug.includes("/"))
+          .map((p) => (
+            <div class="card">
+              <h2>
+                <a href={p.path}>{p.title}</a>
+              </h2>
+              {pages
+                .filter((t) => t.slug.startsWith(p.slug + "/"))
+                .map((t) => (
+                  <p>
+                    <a href={t.path}>{t.title}</a>
+                  </p>
+                ))}
+            </div>
+          ))}
+      </div>
+    )}
+    {s === "research" && (
+      <div class="research box block">
+        <div>
+          <span class="eyebrow">STABLETIZI RESEARCH</span>
+          <h2>从证据出发</h2>
+          <p>
+            已完成三项价格分析。网络性能与客户端兼容性仍缺少独立样本，相关页面提供观察和核对方法。
+          </p>
+          <a href="/methodology/" class="primary">
+            研究方法 →
+          </a>
+        </div>
+        <img
+          src="/img/8-288.avif"
+          width="460"
+          height="460"
+          alt="星光折射棱镜"
+        />
+      </div>
+    )}
+    {children.length > 0 && s !== "brands" && (
+      <section class="block">
+        <div class="row">
+          <h2>{s === "tools" ? "选择计算任务" : "专题导航"}</h2>
+        </div>
+        <Links paths={children} />
+      </section>
+    )}
+    {platform && (
+      <section class="box">
+        <h2>遇到异常时</h2>
+        <p>{platform[3]}</p>
+        <p class="note">
+          核对设备自带的系统信息和项目支持清单，保留可恢复的旧配置。
+          <a href="/clients/compatibility/">检查软件身份 →</a>
+        </p>
+      </section>
+    )}
+    {(s === "clients" || s === "clients/compatibility") && (
+      <section>
+          <h2>软件版本与来源</h2>
+          <p class="note">2026-12-31 查阅。表内日期是该版本的记录日期。点击版本可查看发布页或历史索引。特定套餐、配置格式与设备兼容性均待核验。商店价格可能随地区变化。</p>
+          <div class="scroll" tabindex="0" role="region" aria-label="客户端资料">
+        <table>
+          <thead>
+            <tr>
+              <th>已收录名称</th>
+              <th>版本与出处</th>
+              <th>平台与维护状态</th>
+              <th>许可与费用</th>
+            </tr>
+          </thead>
+          <tbody>
+            {clients.map((c) => (
+              <tr>
+                <td>{c.name}</td>
+                <td><a href={c.installSource} rel="noopener">{c.version} · {c.publisher}</a><br />{c.publishedAt}</td>
+                <td>{c.platform}<br />{c.maintenance}</td>
+                <td>{c.license || "许可未标明"}<br />{c.price || "未核对收费"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      </section>
+    )}
+    {s === "research/history" && <Observation />}
+    {s === "research/cost" && <CostDistribution />}
+    <Article slug={s} />
+    {["contact", "correction", "about"].includes(s) && (
+      <a href={site.telegram} rel="noopener" class="pill">
+        Telegram · @yzq1529561465 ↗
+      </a>
+    )}
+    {pillars.includes(path) && (
+      <div class="block">
+        <h2>继续阅读其他综合指南</h2>
+        <div class="action chips">
+          <a href="/">稳定梯子推荐</a>
+          {pillars
+            .slice(1)
+            .filter((p) => p !== path)
+            .map((p) => (
+              <a href={p}>{page(p).title}</a>
+            ))}
+        </div>
+      </div>
+    )}
+    {extra.length > 0 && s !== "search" && (
+      <div class="block">
+        <div class="row">
+          <h2>接着看</h2>
+        </div>
+        <div class="chips" data-recommend>
+          {intent.next.map((rec) => (
+            <a
+              href={"/" + rec.to + "/"}
+              data-reason={rec.reason}
+              data-score={rec.score}
+            >
+              {page("/" + rec.to + "/").title} →
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+</Shell>

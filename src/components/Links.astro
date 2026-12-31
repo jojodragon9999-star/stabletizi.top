@@ -1,0 +1,28 @@
+---
+import { page } from "../lib/catalog";
+import Icon from "./Icon.astro";
+const { paths, compact = false } = Astro.props;
+---
+
+<div class={compact ? "chips" : "cols"}>
+  {paths.map((p: string) => {
+    const item = page("/" + p + "/");
+    return (
+      <a href={item.path} class={!compact ? "card" : undefined}>
+        {compact ? (
+          <>
+            {item.title}
+            <Icon name="arrow-up-right" size={16} />
+          </>
+        ) : (
+          <>
+            <h3>
+              {item.title} <Icon name="arrow-up-right" />
+            </h3>
+            <p>{item.desc}</p>
+          </>
+        )}
+      </a>
+    );
+  })}
+</div>

@@ -1,0 +1,203 @@
+---
+import { site } from "../lib/data";
+---
+
+<section class="box block">
+  <h2>研究样本与证据</h2>
+  <p class="note">
+    截至 {site.date}
+    ，未取得获授权的网络实测样本。以下列出观察要求，不展示推断曲线。
+  </p>
+  <div class="scroll" tabindex="0" role="region" aria-label="研究证据范围">
+    <table>
+      <thead>
+        <tr>
+          <th>研究项</th>
+          <th>样本与单位</th>
+          <th>资料范围</th>
+          <th>当前状态</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <a href="/research/cost/">套餐单位成本</a>
+          </td>
+          <td>24 档 · 元 / GB</td>
+          <td>V1.0 B08、B09 · 同周期比较</td>
+          <td>初始快照</td>
+        </tr>
+        <tr>
+          <td>
+            <a href="/research/budget-breakpoints/">月付预算拐点</a>
+          </td>
+          <td>133 档 · 33 家</td>
+          <td>V2.2 · 月付标价</td>
+          <td>横向比较</td>
+        </tr>
+        <tr>
+          <td>历史价格</td>
+          <td>2 份资料 · 报价日期未知</td>
+          <td>同商品、同配额、同币种</td>
+          <td>缺可比时间点</td>
+        </tr>
+        <tr>
+          <td>延迟分布</td>
+          <td>0 条 · 毫秒</td>
+          <td>连续成功记录与缺测</td>
+          <td>待授权样本</td>
+        </tr>
+        <tr>
+          <td>晚高峰比较</td>
+          <td>0 对 · 毫秒</td>
+          <td>同日、同设备、同任务</td>
+          <td>待配对</td>
+        </tr>
+        <tr>
+          <td>请求未响应</td>
+          <td>0 次 · %</td>
+          <td>超时次数 ÷ 有效尝试</td>
+          <td>无有效分母</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="box block" id="personal">
+  <h2>对照自己的两组记录</h2>
+  <p>
+    每组按时间顺序输入耗时（毫秒），用逗号或空格分隔。用 x 表示已发出但超时，用
+    - 表示缺测。仅在本机复算，不影响本站研究记录。
+  </p>
+  <div class="grid action">
+    <label>
+      参照时段
+      <input
+        id="reference"
+        maxlength="6000"
+        autocomplete="off"
+        placeholder="输入自己的参照记录"
+      />
+    </label>
+    <label>
+      晚间时段
+      <input
+        id="evening"
+        maxlength="6000"
+        autocomplete="off"
+        placeholder="输入自己的晚间记录"
+      />
+    </label>
+  </div>
+  <div id="personalResults" class="result" aria-live="polite">
+    等待输入。请勿填写任何私人地址或凭据。
+  </div>
+  <p class="note">
+    个人估算 · 当前输入批次。中位数和最近秩 P95
+    只用有效耗时。缺测单列，超时参与未响应率。未响应不能直接定位链路丢包。
+  </p>
+</section>
+<script>
+  const ref = document.querySelector<HTMLInputElement>("#reference")!,
+    eve = document.querySelector<HTMLInputElement>("#evening")!,
+    out = document.querySelector<HTMLElement>("#personalResults")!;
+  function sample(t: string) {
+    const all = t
+      .trim()
+      .toLowerCase()
+      .split(/[，,\s]+/)
+      .filter(Boolean);
+    if (all.some((v) => !/^([0-9]{1,7}(\.\d{1,4})?|x|-)$/.test(v)))
+      throw Error();
+    const a = all
+      .filter((v) => v !== "-" && v !== "x")
+      .map(Number)
+      .sort((a, b) => a - b);
+    const n = a.length,
+      miss = all.filter((v) => v === "-").length,
+      k = all.length - miss;
+    return {
+      k,
+      miss,
+      n,
+      values: [
+        n ? (a[Math.floor(n / 2)] + a[Math.floor((n - 1) / 2)]) / 2 : null,
+        n ? a[Math.ceil(0.95 * n) - 1] : null,
+        k ? (100 * (k - n)) / k : null,
+      ],
+      a,
+    };
+  }
+  function draw() {
+    try {
+      const groups = [sample(ref.value), sample(eve.value)];
+      if (groups.every((g) => !g.k && !g.miss)) {
+        out.textContent = "等待输入。请仅提供已脱敏的观测值。";
+        return;
+      }
+      const max = Math.max(1, ...groups.flatMap((g) => g.a));
+      let html =
+        '<div class="scroll" tabindex="0"><table><thead><tr><th>个人观测</th><th>参照</th><th>晚间</th></tr></thead><tbody>';
+      for (const [i, label] of [
+        "有效尝试（次）",
+        "缺测（次）",
+        "中位数（ms）",
+        "P95（ms）",
+        "未响应率（%）",
+      ].entries()) {
+        html +=
+          "<tr><th>" +
+          label +
+          "</th>" +
+          groups
+            .map((g) => {
+              const v = [g.k, g.miss, ...g.values][i];
+              return (
+                "<td>" +
+                (v == null
+                  ? "无数据"
+                  : (i >= 2
+                      ? '<i class="bar" style="width:' +
+                        Math.round((118 * v) / (i === 4 ? 100 : max)) +
+                        'px"></i>'
+                      : "") + Number(v.toFixed(3))) +
+                "</td>"
+              );
+            })
+            .join("") +
+          "</tr>";
+      }
+      html +=
+        '</tbody></table></div><h3 class="action">有效响应分布 · 次数</h3><div class="scroll" tabindex="0"><table><thead><tr><th>耗时（ms）</th><th>参照</th><th>晚间</th></tr></thead><tbody>';
+      for (const [i, cut] of [0, 50, 100, 200, 500].entries()) {
+        const end = [50, 100, 200, 500, Infinity][i];
+        html +=
+          "<tr><th>" +
+          cut +
+          (isFinite(end) ? " 至 " + end + " 以下" : " 及以上") +
+          "</th>" +
+          groups
+            .map((g) => {
+              const n = g.a.filter((v) => v >= cut && v < end).length;
+              return (
+                "<td>" +
+                (g.n
+                  ? '<i class="bar" style="width:' +
+                    Math.round((118 * n) / Math.max(groups[0].n, groups[1].n)) +
+                    'px"></i>' +
+                    n
+                  : "无数据") +
+                "</td>"
+              );
+            })
+            .join("") +
+          "</tr>";
+      }
+      out.innerHTML = html + "</tbody></table></div>";
+    } catch {
+      out.textContent =
+        "请仅输入非负毫秒值、x 或 -。每项最多 7 位整数与 4 位小数。";
+    }
+  }
+  ref.oninput = eve.oninput = draw;
+</script>

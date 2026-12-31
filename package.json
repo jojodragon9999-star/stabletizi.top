@@ -1,0 +1,33 @@
+{
+  "name": "stabletizi",
+  "description": "稳定梯子推荐 · 星阶探索计划",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "version": "3.3.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "astro": "5.18.2",
+    "cheerio": "1.2.0",
+    "lucide-static": "1.98.0",
+    "marked": "18.4.5",
+    "pagefind": "1.6.0",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/node": "26.6.12",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "RELEASE=1 npm run render",
+    "build:private": "RELEASE=0 npm run render",
+    "render": "astro build && node scripts/publish.mjs && pagefind --site dist --force-language zh",
+    "test": "node tests/release.mjs",
+    "preview": "node scripts/server.mjs"
+  }
+}

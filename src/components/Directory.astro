@@ -1,0 +1,96 @@
+---
+import { brands, plans, featured, period, fmt } from "../lib/data";
+import Registration from "./Registration.astro";
+import Icon from "./Icon.astro";
+const remaining = brands.filter((brand) => !brand.featured);
+const catalog = [...featured, ...remaining];
+---
+<section id="directory" class="action">
+  <div id="featured" class="catalogHead">
+    <h2>收录品牌</h2>
+    <span data-order-note hidden>前 {featured.length} 家固定，其余 {remaining.length} 家随机展示</span>
+    <button type="button" id="shuffleBrands" hidden>
+      <Icon name="shuffle" size={16} />换个顺序
+    </button>
+  </div>
+  <div class="featured-grid" id="brandGrid">
+    {catalog.map((b, i) => {
+      const list = plans.filter((p) => p.brand === b.id);
+      const asset = featured.indexOf(b);
+      const breakdown = (["m","q","y","o"] as const)
+        .map(key => {
+          const count = list.filter(p => p.period === key).length;
+          return count ? period[key] + " " + count + " 档" : null;
+        }).filter(Boolean).join(" · ");
+      return (
+        <article data-brand={b.id} data-fixed={b.featured ? "true" : undefined} class="profile" data-palette={i % 5}>
+          <div class="profileTop">
+            <div>
+              <label class="pick">
+                <input type="checkbox" name="pick" value={b.id} aria-label={b.name + " 加入比较"} />
+                加入比较
+              </label>
+              <h3>
+                <a href={"/brands/" + b.id + "/"}>
+                  {b.name} <Icon name="arrow-up-right" size={21} />
+                </a>
+              </h3>
+            </div>
+            {asset >= 0 ? (
+              <img src={"/img/" + asset + "-192.avif"} alt="" width="112" height="112" />
+            ) : (
+              <span class="monogram" aria-hidden="true">{b.name[0].toUpperCase()}</span>
+            )}
+          </div>
+          <p>{b.featured ? b.description : <>完整档案共 {list.length} 档报价<br />{breakdown}</>}</p>
+          <div class="offers" id={"offers-" + b.id}>
+            {list.map((p) => (
+              <div class="offer" data-plan={p.id}>
+                <span class={"cycle " + p.period}>{period[p.period]}</span>
+                <strong>{p.priceNote}¥{p.price}</strong>
+                <span>{fmt(p)}</span>
+              </div>
+            ))}
+          </div>
+          {list.length > 3 && (
+            <button type="button" class="expandPlans" hidden aria-expanded="false"
+              aria-controls={"offers-" + b.id}>
+              <span>查看全部报价</span><Icon name="chevron-down" size={16} />
+            </button>
+          )}
+          <Registration id={b.id} compact />
+        </article>
+      );
+    })}
+  </div>
+  <div class="compareDock" hidden>
+    <span aria-live="polite"></span>
+    <a class="primary compareGo" href="/tools/brand-comparison/">比较已选品牌</a>
+  </div>
+</section>
+<script is:inline>
+  // Move intact cards before the form attaches listeners. Filtering never reshuffles.
+  (() => {
+    const grid = document.getElementById("brandGrid");
+    const button = document.getElementById("shuffleBrands");
+    function shuffle() {
+      const cards = Array.from(grid.querySelectorAll("[data-brand]:not([data-fixed])"));
+      const current = cards.filter(card => !card.hidden);
+      if (current.length < 2) return;
+      const visible = [...current];
+      for (let i = visible.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [visible[i], visible[j]] = [visible[j], visible[i]];
+      }
+      if (visible.every((card, i) => card === current[i])) {
+        visible.push(visible.shift());
+      }
+      let next = 0;
+      grid.append(...cards.map(card => card.hidden ? card : visible[next++]));
+    }
+    shuffle();
+    button.onclick = shuffle;
+    button.hidden = false;
+    document.querySelector("[data-order-note]").hidden = false;
+  })();
+</script>

@@ -1,0 +1,45 @@
+---
+import data from "../../public/data/usage.json";
+---
+
+<section class="box evidence">
+  <h2>同用量下，中间一档要付多少钱？</h2>
+  <p>
+    每月计费 150 GB 时，合格商品的价格中位数为
+    ¥68.88。每个品牌只保留最低合格报价后，中位数为 ¥28.50。
+  </p>
+  <small class="table-help">左右滑动表格，查看闲置配额与实际单价 →</small>
+  <div class="scroll" tabindex="0" role="region" aria-label="需求与支出中位数">
+    <table>
+      <thead>
+        <tr>
+          <th>需求 GB</th>
+          <th>合格档数</th>
+          <th>按档中位价</th>
+          <th>品牌数</th>
+          <th>按品牌中位价</th>
+          <th>按品牌闲置中位数</th>
+          <th>每实用 GB 中位支出</th>
+        </tr>
+      </thead>
+      <tbody>
+        {data.scenarios.map(({ gb, offers, onePerBrand: b }) => (
+          <tr>
+            <th scope="row">{gb}</th>
+            <td>{offers.n}</td>
+            <td>¥{offers.medianPrice.toFixed(2)}</td>
+            <td>{b.n}</td>
+            <td>¥{b.medianPrice.toFixed(2)}</td>
+            <td>{b.medianIdle} GB</td>
+            <td>¥{b.medianCost.toFixed(4)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="note">
+    V2.2 月付清单 · {data.count} 档 · {data.brands} 家 · {data.recordedAt}{" "}
+    录入，报价生效日未知。包含购买资格待核对的商品。右侧两列以每家最低合格档计算。
+    <a href="/data/usage.json">下载样本与分组</a>
+  </p>
+</section>

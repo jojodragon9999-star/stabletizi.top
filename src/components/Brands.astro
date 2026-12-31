@@ -1,0 +1,27 @@
+---
+import { featured, site } from "../lib/data";
+---
+
+<div class="row" id="featured">
+  <h2>重点品牌</h2>
+  <a href="/brands/">查看全部 34 家品牌 →</a>
+</div>
+<div class="mini">
+  {featured.map((b, i) => (
+    <a class="card" data-palette={i} href={"/brands/" + b.id + "/"}>
+      <img
+        loading="lazy"
+        src={"/img/" + i + "-192.avif"}
+        alt={site.characters[i]}
+        width="82"
+        height="82"
+      />
+      <h3>{b.name}</h3>
+    </a>
+  ))}
+</div>
+<p class="note">
+  按本站编辑顺序展示。角色为星阶探索计划原创形象。价格取自用户提供的 V2.2
+  清单，未核验在售状态。
+  <a href="/disclosure/">推广说明</a>
+</p>

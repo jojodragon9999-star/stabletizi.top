@@ -1,0 +1,104 @@
+---
+import { plans, period, unit, fmt, brandName, site } from "../lib/data";
+const { id = "", study = false } = Astro.props;
+import first from "../data/initial-plans.json";
+const source = study
+  ? first
+      .filter((p) => !p.pending)
+      .map((p) => ({
+        ...p,
+        priceNote: "",
+        quotaPending: false,
+        sourceLine: null,
+        period: p.period as "m" | "y" | "q" | "o",
+      }))
+  : plans.filter((p) => !id || p.brand === id);
+---
+
+<div class="prices">
+  <p class="note">
+    用户提供的 {study ? "V1.0 首批" : "V2.2"} 套餐快照 · {site.date} 录入 ·
+    在售价、重置时点和到期结余未核验。1 TB 按 1000 GB 换算，年付假设 12
+    份等额月配额，季付按 3 份。
+  </p>
+  {(["y", "m", "o", "q"] as const).map((key, i) => {
+    const list = source
+      .filter((p) => p.period === key)
+      .sort((a, b) => a.price - b.price);
+    const high = Math.max(...list.map((p) => p.price));
+    return (
+      list.length > 0 && (
+        <section class="action" id={["year", "month", "once", "quarter"][i]}>
+          <h3>
+            {period[key]} · {list.length} 档
+          </h3>
+          <div
+            class="scroll"
+            tabindex="0"
+            role="region"
+            aria-label={period[key] + "价格表"}
+          >
+            <table>
+              <thead>
+                <tr>
+                  <th>品牌与套餐</th>
+                  <th>实付（元）</th>
+                  <th>流量</th>
+                  <th>月均（元）</th>
+                  <th>名义元/GB</th>
+                  <th>证据</th>
+                </tr>
+              </thead>
+              <tbody>
+                {list.map((p) => (
+                  <tr id={"plan-" + p.id}>
+                    <td>
+                      <a href={"/brands/" + p.brand + "/"}>
+                        {brandName(p.brand)} · {p.name}
+                      </a>
+                    </td>
+                    <td>
+                      <i
+                        class="bar"
+                        style={
+                          "width:" + Math.round((p.price / high) * 106) + "px"
+                        }
+                      ></i>
+                      {p.priceNote}¥{p.price}
+                    </td>
+                    <td>{fmt(p)}</td>
+                    <td>
+                      {key === "o"
+                        ? "—"
+                        : p.pending && key === "m"
+                          ? "待核"
+                          : (
+                              p.price / (key === "y" ? 12 : key === "q" ? 3 : 1)
+                            ).toFixed(2)}
+                    </td>
+                    <td>{p.pending ? "待核" : unit(p).toFixed(4)}</td>
+                    <td class:list={[p.pending && "mark"]}>
+                      {study
+                        ? p.brand === "kexinyun"
+                          ? "B08"
+                          : "B09"
+                        : "V2.2 第" + p.sourceLine + "行"}{" "}
+                      · {p.pending ? "待复核" : "资料快照"}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )
+    );
+  })}
+  <p class="note">
+    条形长度仅在同组比较实付金额。名义成本 = 实付 ÷
+    全周期包含流量。剩余配额能否结转尚待核对。
+    <a class="link" href="/tools/unit-cost/">
+      按自己用量计算 →
+    </a>
+  </p>
+</div>

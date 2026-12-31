@@ -1,0 +1,100 @@
+---
+---
+
+<section class="box evidence" id="meter">
+  <h2>分段换算器</h2>
+  <p>
+    实际传输量乘以倍率，已计费量直接相加。两段须互不重叠。全部运算留在本机。
+  </p>
+  <form id="segments">
+    {[1, 2].map((i) => (
+      <fieldset>
+        <legend>第 {i} 段</legend>
+        <div class="grid">
+          <label>
+            读数来源
+            <select name={"type" + i}>
+              <option value="raw">实际传输</option>
+              <option value="billed">已计费</option>
+            </select>
+          </label>
+          <label>
+            用量（GB）
+            <input
+              type="number"
+              required
+              min="0"
+              max="1000000"
+              step="any"
+              name={"size" + i}
+              value={i === 1 ? 10 : 0}
+            />
+          </label>
+          <label>
+            计费倍率
+            <input
+              type="number"
+              required
+              min="0"
+              max="100"
+              step="any"
+              name={"factor" + i}
+              value={i === 1 ? 2 : 1}
+            />
+          </label>
+        </div>
+      </fieldset>
+    ))}
+    <div class="action chips">
+      <button type="submit" class="primary">
+        计算扣量
+      </button>
+      <button type="reset" class="pill">
+        重置
+      </button>
+    </div>
+    <output class="result" aria-live="polite"></output>
+  </form>
+  <p class="note">
+    倍率范围 0 至 100，仅在明确免计时填
+    0。未知倍率请留空，不能据此判断收费。每段最多一百万 GB。默认数字为演算示例。
+  </p>
+</section>
+<script>
+  import { charged } from "../lib/calculations";
+  const f = document.querySelector<HTMLFormElement>("#segments")!;
+  const input = (k: string) => f.elements.namedItem(k) as HTMLInputElement;
+  const out = f.querySelector("output")!;
+  function calculate() {
+    const rows = [1, 2].map((i) => {
+      const source = input("type" + i).value;
+      const factor = input("factor" + i);
+      factor.disabled = source === "billed";
+      return charged(
+        input("size" + i).valueAsNumber,
+        factor.valueAsNumber,
+        source,
+      );
+    });
+    if (rows.some((r) => r == null)) {
+      out.textContent = "缺少有效用量或倍率，请核对范围。";
+      return;
+    }
+    const [a, b] = rows as number[];
+    out.textContent =
+      "计费合计 " +
+      Number((a + b).toFixed(6)) +
+      " GB（" +
+      Number(a.toFixed(6)) +
+      " + " +
+      Number(b.toFixed(6)) +
+      "）";
+  }
+  f.oninput = calculate;
+  f.onreset = () => requestAnimationFrame(calculate);
+  f.onsubmit = (e) => {
+    e.preventDefault();
+    calculate();
+  };
+  calculate();
+</script>
